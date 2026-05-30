@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python DSA — Exam Ready</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3e;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --code-bg: #0d0d18;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a1a2f 100%);
+    padding: 40px 20px 30px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(124,58,237,0.15) 0%, transparent 70%);
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .badge {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: #a78bfa;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 140px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .sidebar-section {
+    padding: 8px 16px 4px;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 0.82rem;
+  }
+  .sidebar-item:hover { background: rgba(124,58,237,0.08); }
+  .sidebar-item.active {
+    background: rgba(124,58,237,0.12);
+    border-left-color: var(--accent);
+    color: #a78bfa;
+  }
+  .sidebar-item .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    min-width: 20px;
+  }
+  .sidebar-item .cat-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 30px;
+    overflow-y: auto;
+  }
+
+  /* PROGRAM CARD */
+  .program-card {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .program-card.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .prog-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .prog-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 60px;
+  }
+  .prog-title { font-size: 1.6rem; font-weight: 800; }
+  .prog-subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .prog-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 8px;
+    margin-right: 6px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+  .code-block pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #c9d1d9;
+  }
+  /* Syntax colors */
+  .kw { color: #ff79c6; }
+  .fn { color: #50fa7b; }
+  .st { color: #f1fa8c; }
+  .cm { color: #6272a4; font-style: italic; }
+  .nm { color: #bd93f9; }
+  .op { color: #ff79c6; }
+  .nb { color: #8be9fd; }
+
+  /* EXPLANATION */
+  .explain-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .explain-section h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--accent2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .explain-section p, .explain-section li {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+  .explain-section ul { padding-left: 20px; }
+  .explain-section li { margin-bottom: 6px; }
+
+  .step-list {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .step-list li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    counter-increment: step;
+    content: counter(step);
+    background: var(--accent);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ANIMATION AREA */
+  .anim-area {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    min-height: 200px;
+  }
+  .anim-area h3 {
+    font-size: 0.9rem;
+    color: var(--accent3);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .anim-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #6d28d9; }
+  .btn-secondary { background: var(--border); color: var(--text); }
+  .btn-secondary:hover { background: #3a3a5e; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-green:hover { background: #059669; }
+
+  /* ARRAY VIZ */
+  .array-viz {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    align-items: flex-end;
+  }
+  .arr-box {
+    min-width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.4s;
+    background: var(--code-bg);
+    position: relative;
+  }
+  .arr-box.highlight { background: rgba(124,58,237,0.3); border-color: var(--accent); color: #a78bfa; }
+  .arr-box.compare { background: rgba(245,158,11,0.25); border-color: var(--accent3); color: var(--accent3); }
+  .arr-box.sorted { background: rgba(16,185,129,0.2); border-color: var(--green); color: var(--green); }
+  .arr-box.found { background: rgba(6,182,212,0.3); border-color: var(--accent2); color: var(--accent2); animation: pulse 0.6s ease; }
+  .arr-box.low { border-color: var(--green); }
+  .arr-box.high { border-color: var(--red); }
+  .arr-box.mid { background: rgba(245,158,11,0.25); border-color: var(--accent3); }
+  .arr-box .idx { position: absolute; bottom: -18px; font-size: 0.6rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+
+  /* STACK VIZ */
+  .stack-viz {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    width: 120px;
+    margin: 12px 0;
+  }
+  .stack-item {
+    background: rgba(124,58,237,0.2);
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 16px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+
+  /* QUEUE VIZ */
+  .queue-viz {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .queue-item {
+    background: rgba(6,182,212,0.2);
+    border: 2px solid var(--accent2);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    animation: slideIn 0.3s ease;
+  }
+
+  /* TREE VIZ */
+  .tree-viz {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    overflow-x: auto;
+  }
+  .tree-level { display: flex; justify-content: center; gap: 8px; margin: 8px 0; }
+  .tree-node {
+    background: rgba(124,58,237,0.2);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    width: 38px; height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+  }
+  .tree-node.visited { background: rgba(16,185,129,0.3); border-color: var(--green); }
+  .tree-node.current { background: rgba(245,158,11,0.4); border-color: var(--accent3); animation: pulse 0.5s ease; }
+
+  /* STEP LOG */
+  .step-log {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    max-height: 120px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .log-line { color: var(--muted); }
+  .log-line.new { color: var(--accent2); }
+
+  /* COMPLEXITY TABLE */
+  .complexity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  .complexity-table th {
+    background: rgba(124,58,237,0.15);
+    padding: 8px 12px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+  }
+  .complexity-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: #cbd5e1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  /* FIBONNACI TREE */
+  .fib-tree {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--accent2);
+    line-height: 1.8;
+  }
+
+  /* LINKED LIST VIZ */
+  .ll-viz {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .ll-node {
+    display: flex;
+    align-items: center;
+  }
+  .ll-box {
+    background: rgba(124,58,237,0.2);
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    min-width: 44px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .ll-box.deleted { background: rgba(239,68,68,0.2); border-color: var(--red); text-decoration: line-through; color: var(--muted); }
+  .ll-arrow { color: var(--muted); margin: 0 4px; font-size: 1.1rem; }
+  .ll-null { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; margin-left: 4px; }
+
+  /* HANOI VIZ */
+  .hanoi-viz {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 20px;
+    min-height: 120px;
+    margin: 16px 0;
+  }
+  .peg { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 100px; }
+  .peg-rod { width: 4px; height: 80px; background: var(--muted); border-radius: 2px; position: relative; }
+  .peg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  .disk {
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.4s;
+    color: white;
+    font-weight: 700;
+  }
+  .peg-disks { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 80px; justify-content: flex-end; }
+
+  /* INPUT BAR */
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .input-row label { font-size: 0.82rem; color: var(--muted); }
+  .num-input {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    width: 80px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 16px; }
+  }
+
+  /* Scrollbar */
+  .main::-webkit-scrollbar { width: 4px; }
+  .main::-webkit-scrollbar-track { background: transparent; }
+  .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .mobile-nav {
+    display: none;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav select {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+  }
+  @media (max-width: 700px) { .mobile-nav { display: block; } }
+
+  .info-box {
+    background: rgba(6,182,212,0.07);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: #a5f3fc;
+    line-height: 1.6;
+  }
+  .warn-box {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: #fde68a;
+    line-height: 1.6;
+  }
+
+  /* ALGORITHM SECTION */
+  .algo-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 2;
+    color: #e2e8f0;
+  }
+  .algo-block .algo-title {
+    color: var(--accent3);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+  .algo-step { display: flex; gap: 10px; margin-bottom: 4px; }
+  .algo-num {
+    color: var(--accent3);
+    min-width: 22px;
+    font-weight: 700;
+  }
+  .algo-indent { padding-left: 28px; }
+  .algo-keyword { color: #ff79c6; }
+  .algo-comment { color: #6272a4; font-style: italic; }
+
+  /* EXAMPLE SECTION */
+  .example-block {
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .example-block .ex-title {
+    color: var(--green);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .ex-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .ex-label {
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: #6ee7b7;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    min-width: 70px;
+    text-align: center;
+  }
+  .ex-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+  .ex-highlight { color: #fde68a; font-weight: 700; }
+  .ex-arrow { color: var(--muted); }
+  .ex-result {
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #67e8f9;
+    margin-top: 10px;
+  }
+  .real-world {
+    background: rgba(124,58,237,0.07);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #c4b5fd;
+  }
+  .real-world strong { color: #a78bfa; }
+  .exam-tip {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #fca5a5;
+  }
+  .exam-tip strong { color: #f87171; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐍 Python DSA — Exam Ready</h1>
+  <p>All 27 programs · Step-by-step animations · Visual explanations</p>
+  <div class="badge-row">
+    <span class="badge">Sorting</span>
+    <span class="badge">Searching</span>
+    <span class="badge">Stack</span>
+    <span class="badge">Queue</span>
+    <span class="badge">Tree</span>
+    <span class="badge">Fibonacci</span>
+    <span class="badge">Linked List</span>
+    <span class="badge">Recursion</span>
+  </div>
+</header>
+
+<div class="mobile-nav">
+  <select id="mobileSelect" onchange="switchProgram(parseInt(this.value))">
+  </select>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="mainContent"></main>
+</div>
+
+<script>
+// ===================== DATA =====================
+const programs = [
+  // 1
+  {
+    id:1, title:"Student Details", subtitle:"Dictionary, Set, Tuple — Data Structures Basics",
+    tags:["dict","set","tuple"], cat:"Data Structures", catColor:"#7c3aed",
+    realWorld:"Just like a school ID card holds your name, marks, subjects, and DOB — Python uses different data structures to store different kinds of information.",
+    simple:`<p>This program teaches you <b>4 types of containers</b> Python uses to store data:</p>
+<ul>
+<li>📋 <b>List [ ]</b> — Like a numbered locker row. You can add, remove, change things. Order is maintained. Duplicates allowed.</li>
+<li>🎯 <b>Set { }</b> — Like a bag of unique marbles. No duplicates! Order doesn't matter.</li>
+<li>🔒 <b>Tuple ( )</b> — Like a sealed envelope. Once you put things in, you CANNOT change them.</li>
+<li>📖 <b>Dictionary {key:value}</b> — Like a real dictionary. You look up a word (key) to get its meaning (value).</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Print student name and age using print()</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Create a <span class="algo-keyword">LIST</span> called marks = [80, 85, 90]</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Create a <span class="algo-keyword">SET</span> called subjects = {"Maths", "Science", "Computer"}</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>Create a <span class="algo-keyword">TUPLE</span> called dob = (7, "July", 2008)</span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span>Create a <span class="algo-keyword">DICTIONARY</span> called student with keys: Name, Age, DOB</span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>Print all the data structures using print()</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Worked Example — Student Tarang</div>
+<div class="ex-row"><span class="ex-label">List</span><span class="ex-val">marks = [80, 85, 90] &nbsp;<span class="ex-arrow">→</span>&nbsp; <span class="ex-highlight">marks[0] = 80, marks[1] = 85</span></span></div>
+<div class="ex-row"><span class="ex-label">Set</span><span class="ex-val">{"Maths","Science","Computer"} &nbsp;<span class="ex-arrow">→</span>&nbsp; <span class="ex-highlight">No duplicates, order not fixed</span></span></div>
+<div class="ex-row"><span class="ex-label">Tuple</span><span class="ex-val">dob = (7, "July", 2008) &nbsp;<span class="ex-arrow">→</span>&nbsp; <span class="ex-highlight">Cannot change any value!</span></span></div>
+<div class="ex-row"><span class="ex-label">Dict</span><span class="ex-val">student["Name"] = "Tarang" &nbsp;<span class="ex-arrow">→</span>&nbsp; <span class="ex-highlight">Key to find value</span></span></div>
+<div class="ex-result">Output:<br>Marks [80, 85, 90]<br>Subjects: {'Maths', 'Science', 'Computer'}<br>Date of Birth: (7, 'July', 2008)<br>Student Details: {'Name': 'Tarang', 'Age': 17, 'DOB': '7 July 2008'}</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🔑 Key Differences Table</div>
+<table class="complexity-table"><tr><th>Type</th><th>Brackets</th><th>Changeable?</th><th>Duplicates?</th><th>Ordered?</th></tr>
+<tr><td>List</td><td>[ ]</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+<tr><td>Set</td><td>{ }</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+<tr><td>Tuple</td><td>( )</td><td>❌ No</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+<tr><td>Dict</td><td>{k:v}</td><td>✅ Yes</td><td>Keys: No</td><td>✅ Yes</td></tr>
+</table>
+</div>`,
+    examTip:"Remember: Tuple uses () and is IMMUTABLE (cannot change). Set uses {} and has NO duplicates. These are most commonly asked!",
+    code:`<span class="cm"># Variables</span>
+<span class="nb">print</span>(<span class="st">"Student Name: Tarang"</span>)
+<span class="nb">print</span>(<span class="st">"Age: 17"</span>)
+
+<span class="cm"># List</span>
+marks = [<span class="nm">80</span>, <span class="nm">85</span>, <span class="nm">90</span>]
+<span class="nb">print</span>(<span class="st">"Marks"</span>, marks)
+
+<span class="cm"># Set</span>
+subjects = {<span class="st">"Maths"</span>, <span class="st">"Science"</span>, <span class="st">"Computer"</span>}
+<span class="nb">print</span>(<span class="st">"Subjects:"</span>, subjects)
+
+<span class="cm"># Tuple</span>
+dob = (<span class="nm">7</span>, <span class="st">"July"</span>, <span class="nm">2008</span>)
+<span class="nb">print</span>(<span class="st">"Date of Birth:"</span>, dob)
+
+<span class="cm"># Dictionary</span>
+student = {
+    <span class="st">"Name"</span>: <span class="st">"Tarang"</span>,
+    <span class="st">"Age"</span>: <span class="nm">17</span>,
+    <span class="st">"DOB"</span>: <span class="st">"7 July 2008"</span>
+}
+<span class="nb">print</span>(<span class="st">"Student Details:"</span>, student)`,
+    explanation:`<b>This program demonstrates 4 key Python data structures:</b>
+<ul>
+<li><b>List []</b> — Ordered, changeable, allows duplicates. Used for marks.</li>
+<li><b>Set {}</b> — Unordered, no duplicates, fast membership check. Used for subjects.</li>
+<li><b>Tuple ()</b> — Ordered, <b>immutable</b> (cannot change). Used for DOB.</li>
+<li><b>Dictionary {key:value}</b> — Key-value pairs, fast lookup. Used for student info.</li>
+</ul>`,
+    steps:["Print student name and age","Store marks in a List [80, 85, 90]","Store subjects in a Set — duplicates auto-removed","Store date of birth as Tuple — sealed, unchangeable","Create dictionary with Name/Age/DOB as keys","Print each data structure to screen"],
+    complexity: [{name:"List access",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"Set lookup",best:"O(1)",avg:"O(1)",worst:"O(n)"},{name:"Dict lookup",best:"O(1)",avg:"O(1)",worst:"O(n)"}],
+    animFn: "animDataStructures"
+  },
+  // 2
+  {
+    id:2, title:"Queue Operations", subtitle:"FIFO — Enqueue, Dequeue, Peek, isEmpty, Size",
+    tags:["queue","list","FIFO"], cat:"Queue", catColor:"#06b6d4",
+    realWorld:"Think of a queue like people standing in a line at a ticket counter. The first person who joins the line is the first person to get the ticket. Last person in = last person served.",
+    simple:`<p><b>Queue = FIFO = First In First Out</b></p>
+<p>Imagine a queue of students waiting for lunch. Aarav comes first, then Rohan, Meera, Kunal, Anaya.</p>
+<ul>
+<li>🟢 <b>Enqueue</b> = Join the queue from the REAR (back) → use <code>append()</code></li>
+<li>🔴 <b>Dequeue</b> = Leave from the FRONT → use <code>pop(0)</code></li>
+<li>👁 <b>Peek</b> = Just look at the front person without removing → <code>queue[0]</code></li>
+<li>❓ <b>isEmpty</b> = Is the queue empty? → <code>not bool(queue)</code></li>
+<li>🔢 <b>Size</b> = How many people in queue? → <code>len(queue)</code></li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Create empty list: queue = []</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">ENQUEUE</span> — Add 5 names to queue using queue.append(name)</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Print the queue</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">PEEK</span> — frontElement = queue[0] (view front, do NOT remove)</span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span><span class="algo-keyword">DEQUEUE</span> — poppedElement = queue.pop(0) (remove from front)</span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>Print queue after dequeue</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span><span class="algo-keyword">isEmpty</span> = not bool(queue) → True if empty, False if not</span></div>
+<div class="algo-step"><span class="algo-num">Step 9:</span><span>Print size = len(queue)</span></div>
+<div class="algo-step"><span class="algo-num">Step 10:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Step by Step with Names</div>
+<div class="ex-row"><span class="ex-label">Start</span><span class="ex-val">queue = []</span></div>
+<div class="ex-row"><span class="ex-label">Enqueue</span><span class="ex-val">Aarav → [Aarav]</span></div>
+<div class="ex-row"><span class="ex-label">Enqueue</span><span class="ex-val">Rohan → [Aarav, Rohan]</span></div>
+<div class="ex-row"><span class="ex-label">Enqueue</span><span class="ex-val">Meera → [Aarav, Rohan, Meera, Kunal, Anaya]</span></div>
+<div class="ex-row"><span class="ex-label">Peek</span><span class="ex-val">queue[0] = <span class="ex-highlight">Aarav</span> (front, NOT removed)</span></div>
+<div class="ex-row"><span class="ex-label">Dequeue</span><span class="ex-val">pop(0) removes <span class="ex-highlight">Aarav</span> → [Rohan, Meera, Kunal, Anaya]</span></div>
+<div class="ex-row"><span class="ex-label">isEmpty</span><span class="ex-val">not bool([Rohan,Meera,Kunal,Anaya]) = <span class="ex-highlight">False</span></span></div>
+<div class="ex-row"><span class="ex-label">Size</span><span class="ex-val">len(queue) = <span class="ex-highlight">4</span></span></div>
+<div class="ex-result">Output:<br>Queue: ['Aarav', 'Rohan', 'Meera', 'Kunal', 'Anaya']<br>Peek: Aarav<br>Dequeue: Aarav<br>Queue after Dequeue: ['Rohan', 'Meera', 'Kunal', 'Anaya']<br>isEmpty: False<br>Size: 4</div>
+</div>`,
+    examTip:"Queue = FIFO. Stack = LIFO. Always remember: Queue removes from FRONT (pop(0)), Stack removes from TOP (pop()).",
+    code:`queue = []
+
+queue.append(<span class="st">"Aarav"</span>)
+queue.append(<span class="st">"Rohan"</span>)
+queue.append(<span class="st">"Meera"</span>)
+queue.append(<span class="st">"Kunal"</span>)
+queue.append(<span class="st">"Anaya"</span>)
+
+<span class="nb">print</span>(<span class="st">"Queue:"</span>, queue)
+
+frontElement = queue[<span class="nm">0</span>]
+<span class="nb">print</span>(<span class="st">"Peek:"</span>, frontElement)
+
+poppedElement = queue.pop(<span class="nm">0</span>)
+<span class="nb">print</span>(<span class="st">"Dequeue:"</span>, poppedElement)
+
+<span class="nb">print</span>(<span class="st">"Queue after Dequeue:"</span>, queue)
+
+isEmpty = <span class="kw">not</span> bool(queue)
+<span class="nb">print</span>(<span class="st">"isEmpty:"</span>, isEmpty)
+<span class="nb">print</span>(<span class="st">"Size:"</span>, len(queue))`,
+    explanation:`<b>Queue = FIFO (First In, First Out)</b>`,
+    steps:["Create empty list as queue = []","Enqueue 5 names using append(): Aarav→Rohan→Meera→Kunal→Anaya","Peek: read queue[0] = Aarav (NOT removed)","Dequeue: pop(0) removes Aarav from front","Print remaining queue [Rohan,Meera,Kunal,Anaya]","isEmpty = not bool(queue) → False (still has items)","Size = len(queue) → 4"],
+    complexity:[{name:"Enqueue",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"Dequeue",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Peek",best:"O(1)",avg:"O(1)",worst:"O(1)"}],
+    animFn: "animQueue"
+  },
+  // 3
+  {
+    id:3, title:"Binary Search", subtitle:"Divide and Conquer — O(log n) search on sorted array",
+    tags:["search","divide & conquer","O(log n)"], cat:"Searching", catColor:"#f59e0b",
+    realWorld:"Binary search is like finding a name in a dictionary. Instead of checking every page, you open the middle, decide left or right half, and repeat. Much faster!",
+    simple:`<p><b>Binary Search only works on SORTED arrays.</b></p>
+<p>Imagine you are guessing a number between 1 and 100. Each time I say "higher" or "lower". You would guess 50 first, not 1. That is exactly binary search!</p>
+<ul>
+<li>Set <b>low = 0</b> (start of array) and <b>high = last index</b></li>
+<li>Find the <b>middle element</b>: mid = (low + high) // 2</li>
+<li>If <b>middle == key</b> → Found! Return index</li>
+<li>If <b>key > middle</b> → Search RIGHT half (low = mid + 1)</li>
+<li>If <b>key &lt; middle</b> → Search LEFT half (high = mid - 1)</li>
+<li>If <b>low > high</b> → Key not found, return -1</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Set low = 0, high = len(a) - 1</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">WHILE</span> low &lt;= high: <span class="algo-comment">// keep searching</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>mid = (low + high) // 2</span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">IF</span> a[mid] == key → <span class="algo-keyword">RETURN</span> mid <span class="algo-comment">// Found!</span></span></div>
+<div class="algo-step"><span class="algo-num">3c:</span><span><span class="algo-keyword">ELIF</span> a[mid] &lt; key → low = mid + 1 <span class="algo-comment">// Go right</span></span></div>
+<div class="algo-step"><span class="algo-num">3d:</span><span><span class="algo-keyword">ELSE</span> → high = mid - 1 <span class="algo-comment">// Go left</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span><span class="algo-keyword">RETURN</span> -1 <span class="algo-comment">// Not found</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Search for 10 in [2, 3, 4, 10, 40]</div>
+<div class="ex-row"><span class="ex-label">Array</span><span class="ex-val">index: 0→2, 1→3, 2→4, 3→10, 4→40</span></div>
+<div class="ex-row"><span class="ex-label">Pass 1</span><span class="ex-val">low=0, high=4, mid=2 → a[2]=4 &lt; 10 → <span class="ex-highlight">low = 3</span></span></div>
+<div class="ex-row"><span class="ex-label">Pass 2</span><span class="ex-val">low=3, high=4, mid=3 → a[3]=10 == 10 → <span class="ex-highlight">FOUND at index 3!</span></span></div>
+<div class="ex-result">Output: Search successful 3<br>(Only 2 comparisons needed instead of checking all 5 elements!)</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🧪 Search for 5 (not in array)</div>
+<div class="ex-row"><span class="ex-label">Pass 1</span><span class="ex-val">mid=2, a[2]=4 &lt; 5 → low=3</span></div>
+<div class="ex-row"><span class="ex-label">Pass 2</span><span class="ex-val">mid=3, a[3]=10 > 5 → high=2</span></div>
+<div class="ex-row"><span class="ex-label">Exit</span><span class="ex-val">low(3) > high(2) → <span class="ex-highlight">return -1</span></span></div>
+<div class="ex-result">Output: Search Unsuccessful</div>
+</div>`,
+    examTip:"Binary search MUST have a sorted array. mid = (low+high)//2. Return -1 if not found. This is much faster than linear search for large arrays.",
+    code:`<span class="kw">def</span> <span class="fn">binarysearch</span>(a, key):
+    low = <span class="nm">0</span>
+    high = len(a) - <span class="nm">1</span>
+    <span class="kw">while</span> low <= high:
+        mid = (low + high) // <span class="nm">2</span>
+        <span class="kw">if</span> a[mid] < key:
+            low = mid + <span class="nm">1</span>
+        <span class="kw">elif</span> a[mid] > key:
+            high = mid - <span class="nm">1</span>
+        <span class="kw">else</span>:
+            <span class="kw">return</span> mid
+    <span class="kw">return</span> -<span class="nm">1</span>
+
+x = [<span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">10</span>, <span class="nm">40</span>]
+<span class="nb">print</span>(<span class="st">"Array is:"</span>, x)
+k = int(input(<span class="st">"Enter element to search: "</span>))
+r = binarysearch(x, k)
+<span class="kw">if</span> r == -<span class="nm">1</span>:
+    <span class="nb">print</span>(<span class="st">"Search Unsuccessful"</span>)
+<span class="kw">else</span>:
+    <span class="nb">print</span>(<span class="st">"Search successful"</span>, r)`,
+    explanation:`<b>Binary Search</b> — halves the search space each step.`,
+    steps:["Start with sorted array [2,3,4,10,40]","Set low=0, high=4","Calculate mid=(0+4)//2 = 2, check a[2]=4","4 < 10 so move low = mid+1 = 3","New mid=(3+4)//2=3, a[3]=10 == 10 → Found!","Return index 3","If low > high at any point → return -1"],
+    complexity:[{name:"Best",best:"O(1)",avg:"-",worst:"-"},{name:"Average",best:"-",avg:"O(log n)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(log n)"}],
+    animFn: "animBinarySearch"
+  },
+  // 4
+  {
+    id:4, title:"Fibonacci Series (Iterative)", subtitle:"Build Fibonacci list using a loop",
+    tags:["fibonacci","loop","list"], cat:"Recursion/Fib", catColor:"#10b981",
+    realWorld:"Fibonacci appears in nature — sunflower seeds, spiral shells, tree branches. Each number is the sum of the two before it: 0,1,1,2,3,5,8,13...",
+    simple:`<p>Fibonacci series: each number = previous two numbers added together.</p>
+<p><b>0, 1, 1, 2, 3, 5, 8, 13, 21...</b></p>
+<p>This program uses a <b>loop</b> (iterative method) to build the whole series as a list:</p>
+<ul>
+<li>Start with f = [0]</li>
+<li>If n > 1: add 1 → f = [0, 1]</li>
+<li>Each next term: add last two elements together</li>
+<li>Loop from i=2 to n-1</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Read n (number of terms)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Create empty list f = []</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Append 0 to f <span class="algo-comment">// first term is always 0</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">IF</span> n > 1: Append 1 to f <span class="algo-comment">// second term is always 1</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span><span class="algo-keyword">FOR</span> i = 2 to n-1:</span></div>
+<div class="algo-indent"><div class="algo-step"><span class="algo-num">6a:</span><span>f.append(f[i-1] + f[i-2]) <span class="algo-comment">// sum of last two</span></span></div></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>Print "Fibonacci series:", f</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Build Fibonacci for n = 8</div>
+<div class="ex-row"><span class="ex-label">Start</span><span class="ex-val">f = []</span></div>
+<div class="ex-row"><span class="ex-label">Step 4</span><span class="ex-val">f = [0]</span></div>
+<div class="ex-row"><span class="ex-label">Step 5</span><span class="ex-val">n=8 > 1, so f = [0, 1]</span></div>
+<div class="ex-row"><span class="ex-label">i = 2</span><span class="ex-val">f[1]+f[0] = 1+0 = <span class="ex-highlight">1</span> → f = [0,1,1]</span></div>
+<div class="ex-row"><span class="ex-label">i = 3</span><span class="ex-val">f[2]+f[1] = 1+1 = <span class="ex-highlight">2</span> → f = [0,1,1,2]</span></div>
+<div class="ex-row"><span class="ex-label">i = 4</span><span class="ex-val">f[3]+f[2] = 2+1 = <span class="ex-highlight">3</span> → f = [0,1,1,2,3]</span></div>
+<div class="ex-row"><span class="ex-label">i = 5</span><span class="ex-val">3+2 = <span class="ex-highlight">5</span> → f = [0,1,1,2,3,5]</span></div>
+<div class="ex-row"><span class="ex-label">i = 6</span><span class="ex-val">5+3 = <span class="ex-highlight">8</span></span></div>
+<div class="ex-row"><span class="ex-label">i = 7</span><span class="ex-val">8+5 = <span class="ex-highlight">13</span></span></div>
+<div class="ex-result">Output: Fibonacci series: [0, 1, 1, 2, 3, 5, 8, 13]</div>
+</div>`,
+    examTip:"The loop starts from i=2 (not 0 or 1) because first two values (0 and 1) are already added manually.",
+    code:`f = []
+f.append(<span class="nm">0</span>)
+<span class="kw">if</span> n > <span class="nm">1</span>:
+    f.append(<span class="nm">1</span>)
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">2</span>, n):
+    f.append(f[i-<span class="nm">1</span>] + f[i-<span class="nm">2</span>])
+
+<span class="nb">print</span>(<span class="st">"Fibonacci series:"</span>, f)`,
+    explanation:`<b>Fibonacci Iterative</b> — builds series with a loop.`,
+    steps:["Create empty list f=[]","Append 0 → f=[0]","If n>1: append 1 → f=[0,1]","Loop i from 2 to n-1: append f[i-1]+f[i-2]","Each step: new term = last two terms added","For n=8: output [0, 1, 1, 2, 3, 5, 8, 13]"],
+    complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animFibIterative"
+  },
+  // 5
+  {
+    id:5, title:"Stack Class", subtitle:"push, pop, peek, size, isEmpty, display",
+    tags:["stack","class","LIFO"], cat:"Stack", catColor:"#7c3aed",
+    realWorld:"Stack = pile of plates. You can only add to the TOP and take from the TOP. Last plate placed = first plate taken. Used in: undo/redo in editors, browser back button, function calls.",
+    simple:`<p><b>Stack = LIFO = Last In First Out</b></p>
+<p>Imagine a stack of plates. You put plate A, then B, then C on top. When you remove, C comes off first, then B, then A.</p>
+<ul>
+<li>🟢 <b>push(item)</b> = Put item on TOP → <code>self.items.append(item)</code></li>
+<li>🔴 <b>pop()</b> = Remove from TOP → <code>self.items.pop()</code></li>
+<li>👁 <b>peek()</b> = Look at TOP without removing → <code>self.items[-1]</code> or <code>items[len-1]</code></li>
+<li>❓ <b>isEmpty()</b> = Is stack empty? → <code>self.items == []</code></li>
+<li>🔢 <b>size()</b> = Count items → <code>len(self.items)</code></li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span> — Define class Stack</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>__init__: self.items = [] <span class="algo-comment">// empty stack</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>isEmpty(): <span class="algo-keyword">RETURN</span> self.items == []</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>push(item): self.items.append(item) <span class="algo-comment">// add to top</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>pop(): <span class="algo-keyword">RETURN</span> self.items.pop() <span class="algo-comment">// remove from top</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span>peek(): <span class="algo-keyword">RETURN</span> self.items[len(self.items) - 1] <span class="algo-comment">// view top</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>size(): <span class="algo-keyword">RETURN</span> len(self.items)</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span>display(): <span class="algo-keyword">RETURN</span> self.items</span></div>
+<div class="algo-step"><span class="algo-num">Step 9:</span><span>Create object s = Stack(), push A,B,C, print results</span></div>
+<div class="algo-step"><span class="algo-num">Step 10:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Stack with A, B, C</div>
+<div class="ex-row"><span class="ex-label">isEmpty()</span><span class="ex-val">items=[] → returns <span class="ex-highlight">True</span></span></div>
+<div class="ex-row"><span class="ex-label">push('A')</span><span class="ex-val">items = ['A']</span></div>
+<div class="ex-row"><span class="ex-label">push('B')</span><span class="ex-val">items = ['A', 'B']</span></div>
+<div class="ex-row"><span class="ex-label">push('C')</span><span class="ex-val">items = ['A', 'B', 'C']</span></div>
+<div class="ex-row"><span class="ex-label">size()</span><span class="ex-val">len(['A','B','C']) = <span class="ex-highlight">3</span></span></div>
+<div class="ex-row"><span class="ex-label">peek()</span><span class="ex-val">items[3-1] = items[2] = <span class="ex-highlight">'C'</span> (top)</span></div>
+<div class="ex-row"><span class="ex-label">pop()</span><span class="ex-val">removes and returns <span class="ex-highlight">'C'</span> → items=['A','B']</span></div>
+<div class="ex-row"><span class="ex-label">pop()</span><span class="ex-val">removes and returns <span class="ex-highlight">'B'</span> → items=['A']</span></div>
+<div class="ex-result">Output:<br>True<br>size: 3<br>['A', 'B', 'C']<br>peek: C<br>pop operations<br>C<br>B</div>
+</div>`,
+    examTip:"Stack uses a CLASS with self.items = [] as internal list. Key methods: push=append, pop=pop(), peek=items[-1], isEmpty=items==[]",
+    code:`<span class="kw">class</span> <span class="fn">Stack</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.items = []
+
+    <span class="kw">def</span> <span class="fn">isEmpty</span>(self):
+        <span class="kw">return</span> self.items == []
+
+    <span class="kw">def</span> <span class="fn">push</span>(self, item):
+        self.items.append(item)
+
+    <span class="kw">def</span> <span class="fn">pop</span>(self):
+        <span class="kw">return</span> self.items.pop()
+
+    <span class="kw">def</span> <span class="fn">peek</span>(self):
+        <span class="kw">return</span> self.items[len(self.items) - <span class="nm">1</span>]
+
+    <span class="kw">def</span> <span class="fn">size</span>(self):
+        <span class="kw">return</span> len(self.items)
+
+    <span class="kw">def</span> <span class="fn">display</span>(self):
+        <span class="kw">return</span> self.items
+
+s = Stack()
+<span class="nb">print</span>(s.isEmpty())     <span class="cm"># True</span>
+s.push(<span class="st">'A'</span>)
+s.push(<span class="st">'B'</span>)
+s.push(<span class="st">'C'</span>)
+<span class="nb">print</span>(<span class="st">"size:"</span>, s.size())   <span class="cm"># 3</span>
+<span class="nb">print</span>(s.display())     <span class="cm"># ['A','B','C']</span>
+<span class="nb">print</span>(<span class="st">"peek:"</span>, s.peek()) <span class="cm"># C</span>
+<span class="nb">print</span>(s.pop())          <span class="cm"># C</span>
+<span class="nb">print</span>(s.pop())          <span class="cm"># B</span>`,
+    explanation:`<b>Stack = LIFO (Last In, First Out)</b>`,
+    steps:["Define Stack class with self.items=[]","push('A') → items=['A']","push('B') → items=['A','B']","push('C') → items=['A','B','C']","peek() returns items[2]='C' (top, not removed)","pop() removes and returns 'C'","pop() removes and returns 'B'"],
+    complexity:[{name:"push",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"pop",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"peek",best:"O(1)",avg:"O(1)",worst:"O(1)"}],
+    animFn: "animStack"
+  },
+  // 6
+  {
+    id:6, title:"BST + DFS Traversal", subtitle:"Binary Search Tree with Depth First Search",
+    tags:["BST","DFS","tree","stack"], cat:"Tree", catColor:"#f59e0b",
+    realWorld:"BST is like a family tree where smaller children go left and bigger go right. DFS explores as deep as possible before backtracking — like exploring a maze by always going left first.",
+    simple:`<p><b>Two concepts combined here:</b></p>
+<p>1️⃣ <b>BST (Binary Search Tree)</b> — A tree where:<br>
+&nbsp;&nbsp;• Left child is always SMALLER than parent<br>
+&nbsp;&nbsp;• Right child is always LARGER than parent</p>
+<p>2️⃣ <b>DFS (Depth First Search)</b> — Visit nodes using a <b>Stack</b>:<br>
+&nbsp;&nbsp;• Push root, then pop node, print it<br>
+&nbsp;&nbsp;• Push RIGHT child first, then LEFT child<br>
+&nbsp;&nbsp;• Why right first? Because stack is LIFO — left gets processed first!</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">BST INSERT</span> each value in ls=[25,10,35,20,5,30,40]</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span>If tree empty → value becomes root</span></div>
+<div class="algo-step"><span class="algo-num">1b:</span><span><span class="algo-keyword">IF</span> value &lt; curNode → go LEFT; <span class="algo-keyword">ELSE</span> go RIGHT</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span><span class="algo-keyword">DFS FUNCTION:</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span>Create Stack s, push root</span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span><span class="algo-keyword">WHILE</span> stack not empty:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2c:</span><span>node = s.pop() → print node.data</span></div>
+<div class="algo-step"><span class="algo-num">2d:</span><span><span class="algo-keyword">IF</span> node.right exists → push node.right</span></div>
+<div class="algo-step"><span class="algo-num">2e:</span><span><span class="algo-keyword">IF</span> node.left exists → push node.left</span></div>
+</div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Build BST with [25, 10, 35, 20, 5, 30, 40]</div>
+<div class="ex-row"><span class="ex-label">Insert 25</span><span class="ex-val">Root = 25</span></div>
+<div class="ex-row"><span class="ex-label">Insert 10</span><span class="ex-val">10 &lt; 25 → Left of 25</span></div>
+<div class="ex-row"><span class="ex-label">Insert 35</span><span class="ex-val">35 > 25 → Right of 25</span></div>
+<div class="ex-row"><span class="ex-label">Insert 5</span><span class="ex-val">5 &lt; 25, 5 &lt; 10 → Left of 10</span></div>
+<div class="ex-result">Tree structure:<br>&nbsp;&nbsp;&nbsp;&nbsp;25<br>&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;\<br>&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;35<br>/&nbsp;&nbsp;\&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;\<br>5&nbsp;20&nbsp;&nbsp;30&nbsp;40</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🧪 DFS on this tree</div>
+<div class="ex-row"><span class="ex-label">Stack</span><span class="ex-val">Push 25 → [25]</span></div>
+<div class="ex-row"><span class="ex-label">Pop 25</span><span class="ex-val">Print 25, push right(35), push left(10) → stack=[35,10]</span></div>
+<div class="ex-row"><span class="ex-label">Pop 10</span><span class="ex-val">Print 10, push right(20), push left(5) → stack=[35,20,5]</span></div>
+<div class="ex-row"><span class="ex-label">Pop 5</span><span class="ex-val">Print 5, no children</span></div>
+<div class="ex-result">DFS Output: 25 10 5 20 35 30 40</div>
+</div>`,
+    examTip:"In DFS, push RIGHT before LEFT because stack is LIFO — left will be processed first. Output is similar to pre-order traversal.",
+    code:`<span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, value):
+        self.data = value
+        self.left = <span class="kw">None</span>
+        self.right = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">BinarySearchTree</span>:
+    <span class="kw">def</span> <span class="fn">insert</span>(self, value):
+        <span class="cm"># ... insert logic ...</span>
+
+<span class="kw">def</span> <span class="fn">DFS</span>(root):
+    s = Stack()
+    s.push(root)
+    <span class="kw">while not</span> s.isEmpty():
+        node = s.pop()
+        <span class="nb">print</span>(node.data, end=<span class="st">" "</span>)
+        <span class="kw">if</span> node.right <span class="kw">is not None</span>:
+            s.push(node.right)
+        <span class="kw">if</span> node.left <span class="kw">is not None</span>:
+            s.push(node.left)
+
+ls = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="nm">35</span>, <span class="nm">20</span>, <span class="nm">5</span>, <span class="nm">30</span>, <span class="nm">40</span>]
+bst = BinarySearchTree()
+<span class="kw">for</span> i <span class="kw">in</span> ls:
+    bst.insert(i)
+DFS(bst.root)
+<span class="cm"># Output: 25 10 5 20 35 30 40</span>`,
+    explanation:`<b>DFS uses a Stack. BST: left&lt;parent&lt;right.</b>`,
+    steps:["Insert [25,10,35,20,5,30,40] into BST","25 is root; 10 goes left of 25; 35 goes right","5 goes left of 10; 20 goes right of 10","DFS: push root(25) onto stack","Pop 25, push right(35) then left(10)","Pop 10 (top of LIFO stack), push 20 then 5","Continue until stack empty → output: 25 10 5 20 35 30 40"],
+    complexity:[{name:"Insert",best:"O(log n)",avg:"O(log n)",worst:"O(n)"},{name:"DFS",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animDFS"
+  },
+  // 7
+  {
+    id:7, title:"Stack Class (with peek guard)", subtitle:"Stack with isEmpty check in peek",
+    tags:["stack","class","guard"], cat:"Stack", catColor:"#7c3aed",
+    realWorld:"Same as a plate stack, but this version safely checks if the stack is empty before peeking — preventing a crash (error) if you try to look at an empty stack.",
+    simple:`<p>This is another Stack class — very similar to Program 5, but with <b>string elements</b> (names) and a <b>safer peek()</b>.</p>
+<p><b>Key difference from Program 5:</b></p>
+<ul>
+<li>peek() first checks isEmpty() → returns "Stack is empty" message instead of crashing</li>
+<li>Uses <code>self.stack[-1]</code> (same as items[len-1]) to get top element</li>
+<li>isEmpty uses <code>len(self.stack) == 0</code> instead of <code>== []</code></li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span> — Define class Stack</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>__init__: self.stack = []</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>push(element): self.stack.append(element)</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>pop(): return self.stack.pop()</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>peek(): <span class="algo-keyword">IF</span> isEmpty() → return "Stack is empty" <span class="algo-keyword">ELSE</span> return self.stack[-1]</span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span>isEmpty(): return len(self.stack) == 0</span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>size(): return len(self.stack)</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span>Push Aarav, Meera, Rohan, Kunal, Anaya</span></div>
+<div class="algo-step"><span class="algo-num">Step 9:</span><span>Print stack, peek, pop, isEmpty, size</span></div>
+<div class="algo-step"><span class="algo-num">Step 10:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Stack with 5 names</div>
+<div class="ex-row"><span class="ex-label">Push 5 names</span><span class="ex-val">stack = ['Aarav','Meera','Rohan','Kunal','Anaya']</span></div>
+<div class="ex-row"><span class="ex-label">Peek</span><span class="ex-val">stack[-1] = <span class="ex-highlight">'Anaya'</span> (top)</span></div>
+<div class="ex-row"><span class="ex-label">Pop</span><span class="ex-val">removes <span class="ex-highlight">'Anaya'</span> → stack=['Aarav','Meera','Rohan','Kunal']</span></div>
+<div class="ex-row"><span class="ex-label">isEmpty</span><span class="ex-val">len=4, not 0 → <span class="ex-highlight">False</span></span></div>
+<div class="ex-row"><span class="ex-label">Size</span><span class="ex-val">len(stack) = <span class="ex-highlight">4</span></span></div>
+<div class="ex-result">Output:<br>Stack: ['Aarav', 'Meera', 'Rohan', 'Kunal', 'Anaya']<br>Peek: Anaya<br>Stack after Pop: ['Aarav', 'Meera', 'Rohan', 'Kunal']<br>isEmpty: False<br>Size: 4</div>
+</div>`,
+    examTip:"self.stack[-1] is the same as self.stack[len(self.stack)-1] — both give the last (top) element.",
+    code:`<span class="kw">class</span> <span class="fn">Stack</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.stack = []
+
+    <span class="kw">def</span> <span class="fn">push</span>(self, element):
+        self.stack.append(element)
+
+    <span class="kw">def</span> <span class="fn">pop</span>(self):
+        <span class="kw">return</span> self.stack.pop()
+
+    <span class="kw">def</span> <span class="fn">peek</span>(self):
+        <span class="kw">if</span> self.isEmpty():
+            <span class="kw">return</span> <span class="st">"Stack is empty"</span>
+        <span class="kw">return</span> self.stack[-<span class="nm">1</span>]
+
+    <span class="kw">def</span> <span class="fn">isEmpty</span>(self):
+        <span class="kw">return</span> len(self.stack) == <span class="nm">0</span>
+
+    <span class="kw">def</span> <span class="fn">size</span>(self):
+        <span class="kw">return</span> len(self.stack)
+
+myStack = Stack()
+myStack.push(<span class="st">"Aarav"</span>)
+myStack.push(<span class="st">"Meera"</span>)
+myStack.push(<span class="st">"Rohan"</span>)
+myStack.push(<span class="st">"Kunal"</span>)
+myStack.push(<span class="st">"Anaya"</span>)
+<span class="nb">print</span>(<span class="st">"Stack:"</span>, myStack.stack)
+<span class="nb">print</span>(<span class="st">"Peek:"</span>, myStack.peek())
+myStack.pop()
+<span class="nb">print</span>(<span class="st">"Stack after Pop:"</span>, myStack.stack)
+<span class="nb">print</span>(<span class="st">"isEmpty:"</span>, myStack.isEmpty())
+<span class="nb">print</span>(<span class="st">"Size:"</span>, myStack.size())`,
+    explanation:`<b>Stack with safe peek() — checks empty before accessing top.</b>`,
+    steps:["push() 5 names: Aarav,Meera,Rohan,Kunal,Anaya","peek() checks isEmpty() first → no crash","stack[-1] returns top element: Anaya","pop() removes Anaya from top","Stack after pop: [Aarav,Meera,Rohan,Kunal]","isEmpty()=False, size()=4"],
+    complexity:[{name:"push/pop/peek",best:"O(1)",avg:"O(1)",worst:"O(1)"}],
+    animFn: "animStack7"
+  },
+  // 8
+  {
+    id:8, title:"Stack + Time Complexity", subtitle:"Measure execution time with time module",
+    tags:["stack","time","complexity"], cat:"Stack", catColor:"#7c3aed",
+    realWorld:"Scientists time experiments to compare methods. Similarly, programmers measure how long code takes to run. Even tiny differences matter for large data.",
+    simple:`<p>This is the same Stack program (push/pop) but now we <b>measure how long it takes to run</b>.</p>
+<ul>
+<li><code>import time</code> — brings in Python's timer</li>
+<li><code>start = time.time()</code> — records time before operations (like starting a stopwatch)</li>
+<li><code>end = time.time()</code> — records time after operations (stopping stopwatch)</li>
+<li><code>end - start</code> = total time taken in seconds (usually very small like 0.0001s)</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>import time</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Define Stack class with push, pop, display methods</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>s = Stack(); start = time.time() <span class="algo-comment">// start timer</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>Push 11, 22, 13 onto stack; print display()</span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span>Pop top element; print display()</span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>end = time.time() <span class="algo-comment">// stop timer</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span>Print "Runtime:", end - start</span></div>
+<div class="algo-step"><span class="algo-num">Step 9:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Stack operations with timing</div>
+<div class="ex-row"><span class="ex-label">start</span><span class="ex-val">time.time() = e.g., 1000.001234</span></div>
+<div class="ex-row"><span class="ex-label">push(11)</span><span class="ex-val">items = [11]</span></div>
+<div class="ex-row"><span class="ex-label">push(22)</span><span class="ex-val">items = [11, 22]</span></div>
+<div class="ex-row"><span class="ex-label">push(13)</span><span class="ex-val">items = [11, 22, 13]</span></div>
+<div class="ex-row"><span class="ex-label">pop()</span><span class="ex-val">removes 13 → items = [11, 22]</span></div>
+<div class="ex-row"><span class="ex-label">end</span><span class="ex-val">time.time() = e.g., 1000.001298</span></div>
+<div class="ex-result">Output:<br>push operations<br>[11, 22, 13]<br>pop operations<br>[11, 22]<br>Runtime of the program is: 0.000064 seconds</div>
+</div>`,
+    examTip:"time.time() returns current time in seconds since 1970. end-start gives elapsed time. This technique is called 'benchmarking'.",
+    code:`<span class="kw">import</span> time
+
+<span class="kw">class</span> <span class="fn">Stack</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self): self.items = []
+    <span class="kw">def</span> <span class="fn">push</span>(self, item): self.items.append(item)
+    <span class="kw">def</span> <span class="fn">pop</span>(self): <span class="kw">return</span> self.items.pop()
+    <span class="kw">def</span> <span class="fn">display</span>(self): <span class="kw">return</span> self.items
+
+s = Stack()
+start = time.time()
+
+<span class="nb">print</span>(<span class="st">"push operations"</span>)
+s.push(<span class="nm">11</span>)
+s.push(<span class="nm">22</span>)
+s.push(<span class="nm">13</span>)
+<span class="nb">print</span>(s.display())
+
+<span class="nb">print</span>(<span class="st">"pop operations"</span>)
+<span class="nb">print</span>(s.pop())
+<span class="nb">print</span>(s.display())
+
+end = time.time()
+<span class="nb">print</span>(<span class="st">"Runtime of the program is:"</span>, end - start)`,
+    explanation:`<b>Adds time measurement to Stack operations.</b>`,
+    steps:["import time at top of program","Record start = time.time() before operations","Push 11, 22, 13 onto stack","Pop top element (13)","Record end = time.time() after operations","Print runtime = end - start (in seconds)"],
+    complexity:[{name:"push",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"pop",best:"O(1)",avg:"O(1)",worst:"O(1)"}],
+    animFn: "animStack8"
+  },
+  // 9
+  {
+    id:9, title:"Linear Search", subtitle:"Sequential search — O(n) time",
+    tags:["search","loop","O(n)"], cat:"Searching", catColor:"#f59e0b",
+    realWorld:"Linear search is like looking for your pen by checking every drawer one by one from left to right until you find it. Simple but slow for large data.",
+    simple:`<p><b>Linear Search = check every element one by one from start to end.</b></p>
+<p>No sorting needed — works on any array!</p>
+<ul>
+<li>Loop through each element a[0], a[1], a[2]...</li>
+<li>If a[i] == key → found! Return i (the index)</li>
+<li>If loop finishes without finding → return -1</li>
+<li>Print location as i+1 (because we count from 1 in real life, not 0)</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Define function linearsearch(a, key)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>n = len(a) <span class="algo-comment">// total number of elements</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span><span class="algo-keyword">FOR</span> i = 0 to n-1:</span></div>
+<div class="algo-indent"><div class="algo-step"><span class="algo-num">4a:</span><span><span class="algo-keyword">IF</span> a[i] == key → <span class="algo-keyword">RETURN</span> i <span class="algo-comment">// found at index i</span></span></div></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">RETURN</span> -1 <span class="algo-comment">// not found</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 6:</span><span>Read array a and key k from user</span></div>
+<div class="algo-step"><span class="algo-num">Step 7:</span><span>i = linearsearch(a, k)</span></div>
+<div class="algo-step"><span class="algo-num">Step 8:</span><span><span class="algo-keyword">IF</span> i == -1 → Print "Search UnSuccessful"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="algo-keyword">ELSE</span> → Print "Search Successful at location:", i+1</span></div>
+<div class="algo-step"><span class="algo-num">Step 9:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Search for 40 in [10, 20, 30, 40, 50]</div>
+<div class="ex-row"><span class="ex-label">i = 0</span><span class="ex-val">a[0]=10, 10 ≠ 40</span></div>
+<div class="ex-row"><span class="ex-label">i = 1</span><span class="ex-val">a[1]=20, 20 ≠ 40</span></div>
+<div class="ex-row"><span class="ex-label">i = 2</span><span class="ex-val">a[2]=30, 30 ≠ 40</span></div>
+<div class="ex-row"><span class="ex-label">i = 3</span><span class="ex-val">a[3]=40, 40 == 40 → <span class="ex-highlight">FOUND! return 3</span></span></div>
+<div class="ex-result">Output: Search Successful key found at location: 4<br>(location = i+1 = 3+1 = 4)</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🧪 Search for 99 (not in array)</div>
+<div class="ex-row"><span class="ex-label">i=0 to 4</span><span class="ex-val">None match 99, loop ends</span></div>
+<div class="ex-row"><span class="ex-label">Return</span><span class="ex-val"><span class="ex-highlight">-1</span></span></div>
+<div class="ex-result">Output: Search UnSuccessful</div>
+</div>`,
+    examTip:"Linear search returns i (index, 0-based) but prints i+1 (location, 1-based). Returns -1 if not found. Works on UNSORTED arrays too.",
+    code:`<span class="kw">def</span> <span class="fn">linearsearch</span>(a, key):
+    n = len(a)
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        <span class="kw">if</span> a[i] == key:
+            <span class="kw">return</span> i
+    <span class="kw">return</span> -<span class="nm">1</span>
+
+a = [<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>, <span class="nm">40</span>, <span class="nm">50</span>]
+<span class="nb">print</span>(<span class="st">"the array elements are:"</span>, a)
+k = int(input(<span class="st">"enter the key element to search:"</span>))
+i = linearsearch(a, k)
+<span class="kw">if</span> i == -<span class="nm">1</span>:
+    <span class="nb">print</span>(<span class="st">"Search UnSuccessful"</span>)
+<span class="kw">else</span>:
+    <span class="nb">print</span>(<span class="st">"Search Successful key found at location:"</span>, i+<span class="nm">1</span>)`,
+    explanation:`<b>Linear Search</b> — checks each element one by one.`,
+    steps:["n = len(a) = 5 for array [10,20,30,40,50]","i=0: a[0]=10 ≠ 40, continue","i=1: a[1]=20 ≠ 40, continue","i=2: a[2]=30 ≠ 40, continue","i=3: a[3]=40 == 40 → return 3","Print 'found at location: 4' (i+1=3+1=4)","If not found after full loop: return -1"],
+    complexity:[{name:"Best",best:"O(1)",avg:"-",worst:"-"},{name:"Average",best:"-",avg:"O(n)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(n)"}],
+    animFn: "animLinearSearch"
+  },
+  // 10
+  {
+    id:10, title:"Bubble Sort", subtitle:"Compare adjacent elements, swap if out of order",
+    tags:["sort","swap","O(n²)"], cat:"Sorting", catColor:"#ef4444",
+    realWorld:"Like bubbles rising in water — the heaviest (largest) element sinks to the end after each pass. After n passes, the array is fully sorted.",
+    simple:`<p><b>Bubble Sort compares two neighbors and swaps them if they're in wrong order.</b></p>
+<p>After EACH full pass through the array, the LARGEST unsorted element goes to its correct place at the end.</p>
+<ul>
+<li>Outer loop: do n passes total</li>
+<li>Inner loop: go from j=0 to n-i-2 (skip sorted end)</li>
+<li>If a[j] > a[j+1]: SWAP them using a temp variable</li>
+<li>After pass 1: biggest at end. After pass 2: 2nd biggest. And so on.</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>n = len(a)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">FOR</span> i = 0 to n-1: <span class="algo-comment">// n passes</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span><span class="algo-keyword">FOR</span> j = 0 to n-i-2: <span class="algo-comment">// -i because last i elements are sorted</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">IF</span> a[j] > a[j+1]: <span class="algo-comment">// wrong order? swap!</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3c:</span><span>temp = a[j]</span></div>
+<div class="algo-step"><span class="algo-num">3d:</span><span>a[j] = a[j+1]</span></div>
+<div class="algo-step"><span class="algo-num">3e:</span><span>a[j+1] = temp</span></div>
+</div>
+</div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Print sorted array</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Bubble Sort [64, 34, 25, 12, 22, 11, 90]</div>
+<div class="ex-row"><span class="ex-label">Pass 1</span><span class="ex-val">64>34→swap, 64>25→swap... 90 goes to end → [..., 90]</span></div>
+<div class="ex-row"><span class="ex-label">Pass 2</span><span class="ex-val">Second largest (64) moves to 2nd last position</span></div>
+<div class="ex-row"><span class="ex-label">...</span><span class="ex-val">After each pass, one more element is in correct place</span></div>
+<div class="ex-result">Final Output: Sorted array is: [11, 12, 22, 25, 34, 64, 90]</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🔄 Swap mechanism (very important!)</div>
+<div class="ex-row"><span class="ex-label">Swap 64,34</span><span class="ex-val">temp=64; a[j]=34; a[j+1]=64 → [34, 64, ...]</span></div>
+<div class="ex-result">Always use temp variable for swapping. Do NOT write a[j]=a[j+1] directly — you'll lose the value!</div>
+</div>`,
+    examTip:"Inner loop goes from j=0 to n-i-1 (written as range(n-i-1) in code). The -i saves time by not re-checking already sorted elements at the end.",
+    code:`<span class="kw">def</span> <span class="fn">bubblesort</span>(a):
+    n = len(a)
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        <span class="kw">for</span> j <span class="kw">in</span> range(n-i-<span class="nm">1</span>):
+            <span class="kw">if</span> a[j] > a[j+<span class="nm">1</span>]:
+                temp = a[j]
+                a[j] = a[j+<span class="nm">1</span>]
+                a[j+<span class="nm">1</span>] = temp
+
+x = [<span class="nm">64</span>, <span class="nm">34</span>, <span class="nm">25</span>, <span class="nm">12</span>, <span class="nm">22</span>, <span class="nm">11</span>, <span class="nm">90</span>]
+<span class="nb">print</span>(<span class="st">"Unsorted array is:"</span>, x)
+bubblesort(x)
+<span class="nb">print</span>(<span class="st">"Sorted array is:"</span>, x)`,
+    explanation:`<b>Bubble Sort — largest bubbles to end each pass.</b>`,
+    steps:["n = len(a) for array [64,34,25,12,22,11,90]","Outer loop i: controls how many passes","Inner loop j: goes from 0 to n-i-2","If a[j] > a[j+1]: swap using temp variable","After pass 1: 90 (largest) at position 6","After pass 2: 64 at position 5, and so on","Final output: [11,12,22,25,34,64,90]"],
+    complexity:[{name:"Best",best:"O(n)",avg:"-",worst:"-"},{name:"Average",best:"-",avg:"O(n²)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(n²)"}],
+    animFn: "animBubbleSort"
+  },
+  // 11
+  {
+    id:11, title:"Selection Sort", subtitle:"Find minimum, place it at correct position",
+    tags:["sort","minimum","O(n²)"], cat:"Sorting", catColor:"#ef4444",
+    realWorld:"Like picking the smallest card from your hand, putting it first, then picking the next smallest. You 'select' the minimum each time.",
+    simple:`<p><b>Selection Sort: find the MINIMUM element from unsorted part, swap it to front.</b></p>
+<ul>
+<li>In each pass (i), look at a[i] to a[n-1] to find the minimum</li>
+<li>Swap that minimum with a[i]</li>
+<li>After pass 1: smallest at a[0]. After pass 2: 2nd smallest at a[1]. Etc.</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>n = len(a)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">FOR</span> i = 0 to n-1:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>min = i <span class="algo-comment">// assume current position has minimum</span></span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">FOR</span> j = i+1 to n-1:</span></div>
+<div class="algo-indent"><div class="algo-step"><span class="algo-num">3c:</span><span><span class="algo-keyword">IF</span> a[j] &lt; a[min]: min = j <span class="algo-comment">// update minimum index</span></span></div></div>
+<div class="algo-step"><span class="algo-num">3d:</span><span>Swap a[i] and a[min] using temp</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Print sorted array</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Selection Sort [64, 25, 12, 22, 11]</div>
+<div class="ex-row"><span class="ex-label">i=0</span><span class="ex-val">Find min in [64,25,12,22,11] → <span class="ex-highlight">11 at index 4</span> → Swap a[0]↔a[4] → [11,25,12,22,64]</span></div>
+<div class="ex-row"><span class="ex-label">i=1</span><span class="ex-val">Find min in [25,12,22,64] → <span class="ex-highlight">12 at index 2</span> → Swap a[1]↔a[2] → [11,12,25,22,64]</span></div>
+<div class="ex-row"><span class="ex-label">i=2</span><span class="ex-val">Find min in [25,22,64] → <span class="ex-highlight">22 at index 3</span> → Swap → [11,12,22,25,64]</span></div>
+<div class="ex-row"><span class="ex-label">i=3</span><span class="ex-val">Find min in [25,64] → 25 already in place</span></div>
+<div class="ex-result">Output: Sorted array is: [11, 12, 22, 25, 64]</div>
+</div>`,
+    examTip:"Selection sort makes exactly n-1 swaps (one per pass). Bubble sort can make many more swaps. Selection is better when swapping is expensive.",
+    code:`<span class="kw">def</span> <span class="fn">selectionsort</span>(a):
+    n = len(a)
+    <span class="kw">for</span> i <span class="kw">in</span> range(n):
+        min = i
+        <span class="kw">for</span> j <span class="kw">in</span> range(i+<span class="nm">1</span>, n):
+            <span class="kw">if</span> a[j] < a[min]:
+                min = j
+        temp = a[i]
+        a[i] = a[min]
+        a[min] = temp
+
+x = [<span class="nm">64</span>, <span class="nm">25</span>, <span class="nm">12</span>, <span class="nm">22</span>, <span class="nm">11</span>]
+<span class="nb">print</span>(<span class="st">"Unsorted array is:"</span>, x)
+selectionsort(x)
+<span class="nb">print</span>(<span class="st">"Sorted array is:"</span>, x)`,
+    explanation:`<b>Selection Sort — find min each pass, swap to front.</b>`,
+    steps:["i=0: find minimum in entire array (11 at index 4)","Swap a[0] with a[4]: [11,25,12,22,64]","i=1: find min in a[1..4] → 12 at index 2","Swap a[1] with a[2]: [11,12,25,22,64]","i=2: find min in a[2..4] → 22, swap","Continue until fully sorted","Output: [11,12,22,25,64]"],
+    complexity:[{name:"Best/Avg/Worst",best:"O(n²)",avg:"O(n²)",worst:"O(n²)"}],
+    animFn: "animSelectionSort"
+  },
+  // 12
+  {
+    id:12, title:"Insertion Sort", subtitle:"Insert each element into its correct position",
+    tags:["sort","insert","O(n²)"], cat:"Sorting", catColor:"#ef4444",
+    realWorld:"Just like sorting playing cards in your hand. Pick one card at a time and slide it to its correct position among the already-sorted cards.",
+    simple:`<p><b>Insertion Sort: pick one element, insert it in the right place among already-sorted elements.</b></p>
+<ul>
+<li>First element (index 0) is already "sorted" by itself</li>
+<li>Take element at index i = key</li>
+<li>Compare key with elements before it (going backwards)</li>
+<li>Shift elements RIGHT if they are bigger than key</li>
+<li>Insert key in the empty spot</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span><span class="algo-keyword">FOR</span> i = 1 to len(a)-1: <span class="algo-comment">// start from index 1</span></span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span>key = a[i] <span class="algo-comment">// element to insert</span></span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span>j = i - 1</span></div>
+<div class="algo-step"><span class="algo-num">2c:</span><span><span class="algo-keyword">WHILE</span> j &gt;= 0 AND key &lt; a[j]:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2d:</span><span>a[j+1] = a[j] <span class="algo-comment">// shift right</span></span></div>
+<div class="algo-step"><span class="algo-num">2e:</span><span>j = j - 1</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">2f:</span><span>a[j+1] = key <span class="algo-comment">// insert key at correct position</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Return a; Print sorted array</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Insertion Sort [12, 11, 13, 5, 6]</div>
+<div class="ex-row"><span class="ex-label">i=1</span><span class="ex-val">key=11, j=0: 12>11 → shift 12 right → insert 11 → [<span class="ex-highlight">11,12</span>,13,5,6]</span></div>
+<div class="ex-row"><span class="ex-label">i=2</span><span class="ex-val">key=13, j=1: 12&lt;13 → no shift → insert → [<span class="ex-highlight">11,12,13</span>,5,6]</span></div>
+<div class="ex-row"><span class="ex-label">i=3</span><span class="ex-val">key=5, shift 13,12,11 right → insert 5 at 0 → [<span class="ex-highlight">5,11,12,13</span>,6]</span></div>
+<div class="ex-row"><span class="ex-label">i=4</span><span class="ex-val">key=6, shift 13,12,11 right → insert 6 → [<span class="ex-highlight">5,6,11,12,13</span>]</span></div>
+<div class="ex-result">Output: Sorted array is: [5, 6, 11, 12, 13]</div>
+</div>`,
+    examTip:"While loop condition: j >= 0 AND key < a[j]. Both conditions must be true. After while loop, place key at a[j+1] (not a[j]).",
+    code:`<span class="kw">def</span> <span class="fn">insertionsort</span>(a):
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">1</span>, len(a)):
+        key = a[i]
+        j = i - <span class="nm">1</span>
+        <span class="kw">while</span> j >= <span class="nm">0</span> <span class="kw">and</span> key < a[j]:
+            a[j + <span class="nm">1</span>] = a[j]
+            j -= <span class="nm">1</span>
+        a[j + <span class="nm">1</span>] = key
+    <span class="kw">return</span> a
+
+x = [<span class="nm">12</span>, <span class="nm">11</span>, <span class="nm">13</span>, <span class="nm">5</span>, <span class="nm">6</span>]
+<span class="nb">print</span>(<span class="st">"Unsorted array is:"</span>, x)
+insertionsort(x)
+<span class="nb">print</span>(<span class="st">"Sorted array is:"</span>, x)`,
+    explanation:`<b>Insertion Sort — pick and insert into correct position.</b>`,
+    steps:["Loop starts at i=1 (index 0 already sorted)","key = a[i] = element to be placed correctly","j = i-1: start comparing backwards","While j≥0 AND key < a[j]: shift a[j] one right","After while: insert key at a[j+1]","Result: sorted portion grows by 1 each iteration","Final: [5, 6, 11, 12, 13]"],
+    complexity:[{name:"Best",best:"O(n)",avg:"-",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(n²)"}],
+    animFn: "animInsertionSort"
+  },
+  // 13
+  {
+    id:13, title:"Fibonacci (Recursive)", subtitle:"Calculate nth Fibonacci using recursion",
+    tags:["fibonacci","recursion","O(2ⁿ)"], cat:"Recursion/Fib", catColor:"#10b981",
+    realWorld:"Recursion is like looking up a word in dictionary and finding it defined using another word, which is also defined using another word... until you reach a simple base word.",
+    simple:`<p><b>Recursion = a function that calls itself to solve smaller versions of the same problem.</b></p>
+<p>For Fibonacci: fib(n) = fib(n-1) + fib(n-2)</p>
+<ul>
+<li>Base cases (stopping conditions): fib(0)=0, fib(1)=1</li>
+<li>Without base case → infinite loop (crash!)</li>
+<li>fib(5) = fib(4)+fib(3) = (fib(3)+fib(2))+(fib(2)+fib(1))...</li>
+<li>Eventually reaches base cases, results bubble back up</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Define function fib(n):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span><span class="algo-keyword">IF</span> n &lt;= 1: <span class="algo-keyword">RETURN</span> n <span class="algo-comment">// base case: fib(0)=0, fib(1)=1</span></span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span><span class="algo-keyword">RETURN</span> fib(n-1) + fib(n-2) <span class="algo-comment">// recursive case</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Read n from user</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>Print "The Fibonacci value is:", fib(n)</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 fib(5) — trace the calls</div>
+<div class="ex-row"><span class="ex-label">fib(5)</span><span class="ex-val">= fib(4) + fib(3)</span></div>
+<div class="ex-row"><span class="ex-label">fib(4)</span><span class="ex-val">= fib(3) + fib(2)</span></div>
+<div class="ex-row"><span class="ex-label">fib(3)</span><span class="ex-val">= fib(2) + fib(1) = (fib(1)+fib(0)) + 1 = 1+0+1 = <span class="ex-highlight">2</span></span></div>
+<div class="ex-row"><span class="ex-label">fib(2)</span><span class="ex-val">= fib(1)+fib(0) = 1+0 = <span class="ex-highlight">1</span></span></div>
+<div class="ex-row"><span class="ex-label">fib(4)</span><span class="ex-val">= 3+2 = <span class="ex-highlight">3... fib(5) = 3+2 = 5</span></span></div>
+<div class="ex-result">fib(9) → Output: The Fibonacci value is: 34<br><br>Fibonacci values: fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5, fib(6)=8, fib(7)=13, fib(8)=21, fib(9)=34</div>
+</div>`,
+    examTip:"Base case is n<=1, return n (so fib(0)=0 and fib(1)=1 both work). Without base case, recursion never stops. fib(9)=34 is a common exam output.",
+    code:`<span class="kw">def</span> <span class="fn">fib</span>(n):
+    <span class="kw">if</span> n <= <span class="nm">1</span>:
+        <span class="kw">return</span> n
+    <span class="kw">return</span> fib(n-<span class="nm">1</span>) + fib(n-<span class="nm">2</span>)
+
+n = int(input(<span class="st">"Enter the term: "</span>))
+<span class="nb">print</span>(<span class="st">"The Fibonacci value is:"</span>, fib(n))
+
+<span class="cm"># Example: n=9 → output: 34</span>`,
+    explanation:`<b>Recursive Fibonacci — function calls itself until base case.</b>`,
+    steps:["fib(n): if n<=1 return n (base case)","fib(9) calls fib(8) + fib(7)","fib(8) calls fib(7) + fib(6), and so on...","Each call splits into 2 more calls (tree structure)","Eventually all calls reach fib(0)=0 or fib(1)=1","Results add back up to give fib(9)=34"],
+    complexity:[{name:"Time",best:"O(2ⁿ)",avg:"O(2ⁿ)",worst:"O(2ⁿ)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animFibRecursive"
+  },
+  // 14
+  {
+    id:14, title:"Merge Sort", subtitle:"Divide, sort halves, merge — O(n log n)",
+    tags:["sort","divide & conquer","O(n log n)"], cat:"Sorting", catColor:"#ef4444",
+    realWorld:"Like sorting two stacks of already-sorted papers by merging them: always pick the smaller top paper from either stack. Divide your problem into halves repeatedly.",
+    simple:`<p><b>Merge Sort has 2 steps:</b></p>
+<p>1️⃣ <b>DIVIDE</b> — Keep splitting array in half until single elements remain</p>
+<p>2️⃣ <b>MERGE</b> — Combine two sorted halves into one sorted array by comparing front elements</p>
+<ul>
+<li>mergeSort(arr): if only 1 element → return it (base case)</li>
+<li>Split into left and right halves</li>
+<li>Recursively sort each half</li>
+<li>merge() combines them: always pick the smaller element</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>mergeSort(arr):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span><span class="algo-keyword">IF</span> len(arr) &lt;= 1: <span class="algo-keyword">RETURN</span> arr <span class="algo-comment">// base case</span></span></div>
+<div class="algo-step"><span class="algo-num">1b:</span><span>mid = len(arr) // 2</span></div>
+<div class="algo-step"><span class="algo-num">1c:</span><span>left = arr[:mid]; right = arr[mid:]</span></div>
+<div class="algo-step"><span class="algo-num">1d:</span><span>sortedleft = mergeSort(left)</span></div>
+<div class="algo-step"><span class="algo-num">1e:</span><span>sortedright = mergeSort(right)</span></div>
+<div class="algo-step"><span class="algo-num">1f:</span><span><span class="algo-keyword">RETURN</span> merge(sortedleft, sortedright)</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>merge(left, right):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span>result=[]; i=j=0</span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span><span class="algo-keyword">WHILE</span> i&lt;len(left) AND j&lt;len(right):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2c:</span><span><span class="algo-keyword">IF</span> left[i] &lt; right[j]: append left[i], i++</span></div>
+<div class="algo-step"><span class="algo-num">2d:</span><span><span class="algo-keyword">ELSE</span>: append right[j], j++</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">2e:</span><span>Extend result with remaining left[i:] and right[j:]</span></div>
+<div class="algo-step"><span class="algo-num">2f:</span><span><span class="algo-keyword">RETURN</span> result</span></div>
+</div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Merge Sort [45, 89, 78, 97, 25, 20]</div>
+<div class="ex-row"><span class="ex-label">Split</span><span class="ex-val">[45,89,78] | [97,25,20]</span></div>
+<div class="ex-row"><span class="ex-label">Split</span><span class="ex-val">[45] [89,78] | [97] [25,20]</span></div>
+<div class="ex-row"><span class="ex-label">Split</span><span class="ex-val">[45][89][78] | [97][25][20] ← single elements</span></div>
+<div class="ex-row"><span class="ex-label">Merge</span><span class="ex-val">[78,89] | [20,97] | [25]</span></div>
+<div class="ex-row"><span class="ex-label">Merge</span><span class="ex-val">[45,78,89] | [20,25,97]</span></div>
+<div class="ex-row"><span class="ex-label">Final</span><span class="ex-val"><span class="ex-highlight">[20,25,45,78,89,97]</span></span></div>
+<div class="ex-result">Output: Sorted List: [20, 25, 45, 78, 89, 97]</div>
+</div>`,
+    examTip:"merge() uses result.extend(left[i:]) and result.extend(right[j:]) to add remaining elements. This handles the case when one side is exhausted first.",
+    code:`<span class="kw">def</span> <span class="fn">mergeSort</span>(arr):
+    <span class="kw">if</span> len(arr) <= <span class="nm">1</span>:
+        <span class="kw">return</span> arr
+    mid = len(arr)//<span class="nm">2</span>
+    left = arr[:mid]
+    right = arr[mid:]
+    sortedleft = mergeSort(left)
+    sortedright = mergeSort(right)
+    <span class="kw">return</span> merge(sortedleft, sortedright)
+
+<span class="kw">def</span> <span class="fn">merge</span>(left, right):
+    result = []
+    i = j = <span class="nm">0</span>
+    <span class="kw">while</span> i < len(left) <span class="kw">and</span> j < len(right):
+        <span class="kw">if</span> left[i] < right[j]:
+            result.append(left[i]); i += <span class="nm">1</span>
+        <span class="kw">else</span>:
+            result.append(right[j]); j += <span class="nm">1</span>
+    result.extend(left[i:])
+    result.extend(right[j:])
+    <span class="kw">return</span> result
+
+arr = [<span class="nm">45</span>, <span class="nm">89</span>, <span class="nm">78</span>, <span class="nm">97</span>, <span class="nm">25</span>, <span class="nm">20</span>]
+sorted_list = mergeSort(arr)
+<span class="nb">print</span>(<span class="st">"Sorted List:"</span>, sorted_list)`,
+    explanation:`<b>Merge Sort</b> — Splits array in half recursively, then merges sorted halves.
+<ul>
+<li>Divide: split until single elements</li>
+<li>Conquer: merge pairs in sorted order</li>
+<li>merge() compares front elements of left & right lists</li>
+<li>extend() appends remaining elements</li>
+</ul>
+<b>[45,89,78,97,25,20] → [20,25,45,78,89,97]</b>`,
+    steps:["Split [45,89,78,97,25,20] into [45,89,78] and [97,25,20]","Split again → [45],[89,78] and [97],[25,20]","Split → [45],[89],[78] and [97],[25],[20]","Merge pairs: [78,89], [25,97], [20]","Merge: [45,78,89] and [20,25,97]","Final merge: [20,25,45,78,89,97]"],
+    complexity:[{name:"Best/Avg/Worst",best:"O(n log n)",avg:"O(n log n)",worst:"O(n log n)"}],
+    animFn: "animMergeSort"
+  },
+  // 15
+  {
+    id:15, title:"Quick Sort", subtitle:"Pivot-based partitioning — O(n log n) average",
+    tags:["sort","pivot","O(n log n)"], cat:"Sorting", catColor:"#ef4444",
+    code:`<span class="kw">def</span> <span class="fn">partition</span>(tempList, low, high):
+    i = low - <span class="nm">1</span>
+    pivot = tempList[high]
+    <span class="kw">for</span> j <span class="kw">in</span> range(low, high):
+        <span class="kw">if</span> tempList[j] <= pivot:
+            i += <span class="nm">1</span>
+            tempList[i], tempList[j] = tempList[j], tempList[i]
+    tempList[i+<span class="nm">1</span>], tempList[high] = tempList[high], tempList[i+<span class="nm">1</span>]
+    <span class="kw">return</span> i + <span class="nm">1</span>
+
+<span class="kw">def</span> <span class="fn">quicksort</span>(tempList, low, high):
+    <span class="kw">if</span> low < high:
+        pi = partition(tempList, low, high)
+        quicksort(tempList, low, pi - <span class="nm">1</span>)
+        quicksort(tempList, pi + <span class="nm">1</span>, high)
+
+tempList = [<span class="nm">490000</span>, <span class="nm">700</span>, <span class="nm">979900</span>, <span class="nm">38000000</span>, <span class="nm">10</span>, <span class="nm">100</span>, <span class="nm">200</span>, <span class="nm">400</span>]
+quicksort(tempList, <span class="nm">0</span>, len(tempList)-<span class="nm">1</span>)
+<span class="nb">print</span>(tempList)`,
+    explanation:`<b>Quick Sort</b> — Pick a pivot, partition array around it, recurse.
+<ul>
+<li>pivot = last element (tempList[high])</li>
+<li>partition(): elements ≤ pivot go left, greater go right</li>
+<li>pivot goes to its final correct position</li>
+<li>Recurse on left part and right part</li>
+</ul>
+<b>Output:</b> [10, 100, 200, 400, 700, 490000, 979900, 38000000]`,
+    steps:["Pick pivot = last element","i starts at low-1","Loop j from low to high-1","If element ≤ pivot: i++, swap a[i] and a[j]","After loop: swap pivot to position i+1","Pivot is now in correct final position","Recurse on left and right subarrays"],
+    complexity:[{name:"Best/Average",best:"O(n log n)",avg:"O(n log n)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(n²)"}],
+    animFn: "animQuickSort"
+  },
+  // 16
+  {
+    id:16, title:"Linked List", subtitle:"Add at beginning, print, delete by value",
+    tags:["linked list","Node","pointer"], cat:"Data Structures", catColor:"#7c3aed",
+    code:`<span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, data):
+        self.data = data
+        self.ref = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.head = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">add_begin</span>(self, data):
+        new_node = Node(data)
+        new_node.ref = self.head
+        self.head = new_node
+
+    <span class="kw">def</span> <span class="fn">delete_by_value</span>(self, x):
+        <span class="kw">if</span> self.head.data == x:
+            self.head = self.head.ref
+            <span class="kw">return</span>
+        n = self.head
+        <span class="kw">while</span> n.ref <span class="kw">is not None</span>:
+            <span class="kw">if</span> n.ref.data == x:
+                n.ref = n.ref.ref; <span class="kw">return</span>
+            n = n.ref
+
+L1 = LinkedList()
+L1.add_begin(<span class="nm">20</span>); L1.add_begin(<span class="nm">50</span>); L1.add_begin(<span class="nm">80</span>)
+<span class="nb">print</span>(<span class="st">"Before Deleting:"</span>)
+L1.print_ll()
+L1.delete_by_value(<span class="nm">50</span>)
+<span class="nb">print</span>(<span class="st">"After Deleting:"</span>)
+L1.print_ll()`,
+    explanation:`<b>Linked List</b> — Chain of nodes where each node points to next.
+<ul>
+<li><b>Node</b>: has data and ref (pointer to next node)</li>
+<li><b>add_begin</b>: new node → points to current head → becomes new head</li>
+<li><b>delete_by_value</b>: find node before target, skip target by n.ref = n.ref.ref</li>
+<li>add_begin(20)→add_begin(50)→add_begin(80) creates: 80→50→20→None</li>
+</ul>`,
+    steps:["add_begin(20): 20→None","add_begin(50): 50→20→None","add_begin(80): 80→50→20→None","delete_by_value(50): find node before 50","Set 80.ref = 20 (skip 50)","Result: 80→20→None"],
+    complexity:[{name:"add_begin",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"delete_by_value",best:"O(1)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animLinkedList"
+  },
+  // 17
+  {
+    id:17, title:"FindOdd Iterator", subtitle:"Custom iterator class to generate odd numbers",
+    tags:["iterator","class","OOP"], cat:"OOP", catColor:"#06b6d4",
+    code:`<span class="kw">class</span> <span class="fn">FindOdd</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, end):
+        self.__start = <span class="nm">1</span>
+        self.__end = end
+
+    <span class="kw">def</span> <span class="fn">__iter__</span>(self):
+        <span class="kw">return</span> OddsIterator(self.__end)
+
+<span class="kw">class</span> <span class="fn">OddsIterator</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, finish):
+        self.__current = <span class="nm">0</span>
+        self.__step = <span class="nm">1</span>
+        self.__end = finish
+
+    <span class="kw">def</span> <span class="fn">__next__</span>(self):
+        x = <span class="kw">None</span>
+        <span class="kw">if</span> self.__current > self.__end:
+            <span class="kw">raise</span> StopIteration
+        <span class="kw">else</span>:
+            self.__current += self.__step
+            <span class="kw">if</span> (self.__current - self.__step + <span class="nm">1</span>) % <span class="nm">2</span> != <span class="nm">0</span>:
+                x = self.__current - self.__step + <span class="nm">1</span>
+        <span class="kw">if</span> x != <span class="kw">None</span>:
+            <span class="kw">return</span> x
+
+odds = FindOdd(<span class="nm">2</span>)
+<span class="nb">print</span>(list(odds))  <span class="cm"># [1]</span>`,
+    explanation:`<b>Custom Iterator</b> — Implements Python's iterator protocol.
+<ul>
+<li><b>__iter__</b>: returns the iterator object (OddsIterator)</li>
+<li><b>__next__</b>: returns next value or raises StopIteration</li>
+<li>OddsIterator checks if current number is odd using %2 != 0</li>
+<li>list(odds) calls __next__ repeatedly until StopIteration</li>
+</ul>`,
+    steps:["FindOdd(2) creates object with end=2","list() calls __iter__ → returns OddsIterator(2)","__next__ called: current=1, 1%2≠0 → return 1","__next__ called: current=2, 2%2=0 → skip","__next__ called: current=3 > end=2 → StopIteration","list = [1]"],
+    complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animIterator"
+  },
+  // 18
+  {
+    id:18, title:"Binary Search (IDLE version)", subtitle:"Same binary search in IDLE format",
+    tags:["search","binary","IDLE"], cat:"Searching", catColor:"#f59e0b",
+    code:`<span class="kw">def</span> <span class="fn">binarysearch</span>(a, key):
+    low = <span class="nm">0</span>
+    high = len(a) - <span class="nm">1</span>
+    <span class="kw">while</span> low <= high:
+        mid = (low + high) // <span class="nm">2</span>
+        key = a[mid]  <span class="cm"># Note: key reassigned — finds mid element</span>
+        <span class="kw">if</span> key < a[mid]:
+            low = mid + <span class="nm">1</span>
+        <span class="kw">else</span>:
+            high = mid - <span class="nm">1</span>
+    <span class="nb">print</span>(<span class="st">"Search successful key found at location:"</span>, mid+<span class="nm">1</span>)
+
+a = [<span class="nm">26</span>, <span class="nm">36</span>, <span class="nm">46</span>, <span class="nm">56</span>, <span class="nm">66</span>, <span class="nm">76</span>, <span class="nm">86</span>, <span class="nm">96</span>]
+<span class="nb">print</span>(<span class="st">"the array elements are:"</span>, a)
+k = int(input(<span class="st">"enter the key element to search:"</span>))
+r = binarysearch(a, k)`,
+    explanation:`<b>Another Binary Search implementation (page 23 of PDF).</b>
+Same algorithm as Program 3. Key concept review:
+<ul>
+<li>Array must be sorted for binary search to work</li>
+<li>Each step halves the search space</li>
+<li>For 8 elements: max 3 comparisons needed (log₂8 = 3)</li>
+<li>Much faster than linear search for large arrays</li>
+</ul>`,
+    steps:["Sorted array: [26,36,46,56,66,76,86,96]","low=0, high=7","mid=3, check a[3]=56","Adjust low or high based on comparison","Repeat until found or low>high","Print location as mid+1"],
+    complexity:[{name:"Time",best:"O(1)",avg:"O(log n)",worst:"O(log n)"}],
+    animFn: "animBinarySearch2"
+  },
+  // 19
+  {
+    id:19, title:"Tower of Hanoi", subtitle:"Classic recursion — move n disks from A to C",
+    tags:["recursion","hanoi","classic"], cat:"Recursion/Fib", catColor:"#10b981",
+    code:`<span class="kw">def</span> <span class="fn">towerofhanoi</span>(n, source, auxiliary, destination):
+    <span class="kw">if</span> n == <span class="nm">1</span>:
+        <span class="nb">print</span>(<span class="st">"Move disk 1 from"</span>, source, <span class="st">"to"</span>, destination)
+        <span class="kw">return</span>
+    towerofhanoi(n-<span class="nm">1</span>, source, destination, auxiliary)
+    <span class="nb">print</span>(<span class="st">"Move disk"</span>, n, <span class="st">"from"</span>, source, <span class="st">"to"</span>, destination)
+    towerofhanoi(n-<span class="nm">1</span>, auxiliary, source, destination)
+
+<span class="cm"># Main Program</span>
+n = int(input(<span class="st">"Enter the number of disks: "</span>))
+towerofhanoi(n, <span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>)`,
+    explanation:`<b>Tower of Hanoi</b> — Move n disks from source A to destination C using auxiliary B.
+<ul>
+<li>Rule: Never place larger disk on smaller disk</li>
+<li>Base: n=1 → move directly from source to destination</li>
+<li>Recursive: move top n-1 disks to auxiliary, move disk n to destination, move n-1 from auxiliary to destination</li>
+<li>Total moves for n disks = 2ⁿ - 1</li>
+</ul>`,
+    steps:["towerofhanoi(3, A, B, C)","Move top 2 disks A→C using B as aux","Move disk 3: A→C","Move 2 disks from B→C using A as aux","For n=3: 7 total moves","Pattern: 2ⁿ-1 moves always"],
+    complexity:[{name:"Time",best:"O(2ⁿ)",avg:"O(2ⁿ)",worst:"O(2ⁿ)"},{name:"Moves",best:"2ⁿ-1",avg:"2ⁿ-1",worst:"2ⁿ-1"}],
+    animFn: "animHanoi"
+  },
+  // 20
+  {
+    id:20, title:"BST Inorder/Preorder/Postorder", subtitle:"Three tree traversal methods",
+    tags:["BST","traversal","recursion"], cat:"Tree", catColor:"#f59e0b",
+    code:`<span class="kw">def</span> <span class="fn">inorder</span>(self, node):
+    <span class="kw">if</span> node:
+        self.inorder(node.left)   <span class="cm"># Left</span>
+        <span class="nb">print</span>(node.data, end=<span class="st">" "</span>)   <span class="cm"># Root</span>
+        self.inorder(node.right)  <span class="cm"># Right</span>
+
+<span class="kw">def</span> <span class="fn">preorder</span>(self, node):
+    <span class="kw">if</span> node:
+        <span class="nb">print</span>(node.data, end=<span class="st">" "</span>)   <span class="cm"># Root</span>
+        self.preorder(node.left)  <span class="cm"># Left</span>
+        self.preorder(node.right) <span class="cm"># Right</span>
+
+<span class="kw">def</span> <span class="fn">postorder</span>(self, node):
+    <span class="kw">if</span> node:
+        self.postorder(node.left)  <span class="cm"># Left</span>
+        self.postorder(node.right) <span class="cm"># Right</span>
+        <span class="nb">print</span>(node.data, end=<span class="st">" "</span>)    <span class="cm"># Root</span>
+
+values = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="nm">35</span>, <span class="nm">20</span>, <span class="nm">65</span>, <span class="nm">45</span>, <span class="nm">24</span>]
+<span class="cm"># Inorder: 10 20 24 25 35 45 65</span>
+<span class="cm"># Preorder: 25 10 20 24 35 65 45</span>
+<span class="cm"># Postorder: 24 20 10 45 65 35 25</span>`,
+    explanation:`<b>Three ways to traverse a Binary Search Tree:</b>
+<ul>
+<li><b>Inorder (L-Root-R)</b>: gives sorted output for BST ✓</li>
+<li><b>Preorder (Root-L-R)</b>: root first, used to copy tree</li>
+<li><b>Postorder (L-R-Root)</b>: root last, used to delete tree</li>
+</ul>
+<b>Memory trick:</b> In-Pre-Post refers to position of Root relative to children.`,
+    steps:["Build BST with [25,10,35,20,65,45,24]","25 is root","10 → left of 25; 35 → right of 25","Inorder visits: left subtree → root → right subtree","Inorder result: 10 20 24 25 35 45 65 (sorted!)","Preorder: 25 10 20 24 35 65 45","Postorder: 24 20 10 45 65 35 25"],
+    complexity:[{name:"All traversals",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animBSTTraversal"
+  },
+  // 21
+  {
+    id:21, title:"Stack — Bracket Checker", subtitle:"Check balanced brackets using stack",
+    tags:["stack","brackets","application"], cat:"Stack", catColor:"#7c3aed",
+    code:`<span class="kw">class</span> <span class="fn">Stack</span>:
+    <span class="kw">def</span> <span class="fn">pop</span>(self):
+        <span class="kw">if</span> len(self.items) == <span class="nm">0</span>: <span class="kw">return</span> <span class="kw">None</span>
+        <span class="kw">return</span> self.items.pop()
+    <span class="kw">def</span> <span class="fn">is_empty</span>(self):
+        <span class="kw">return</span> len(self.items) == <span class="nm">0</span>
+
+<span class="kw">def</span> <span class="fn">check_brackets</span>(expr):
+    s = Stack()
+    <span class="kw">for</span> token <span class="kw">in</span> expr:
+        <span class="kw">if</span> token <span class="kw">in</span> <span class="st">"([{"</span>:
+            s.push(token)
+        <span class="kw">elif</span> token <span class="kw">in</span> <span class="st">")]}"</span>:
+            <span class="kw">if</span> s.is_empty(): <span class="kw">return</span> <span class="kw">False</span>
+            left = s.pop()
+            <span class="kw">if</span> (token == <span class="st">")"</span> <span class="kw">and</span> left != <span class="st">"("</span>) <span class="kw">or</span> \
+               (token == <span class="st">"]"</span> <span class="kw">and</span> left != <span class="st">"["</span>) <span class="kw">or</span> \
+               (token == <span class="st">"}"</span> <span class="kw">and</span> left != <span class="st">"{"</span>):
+                <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> s.is_empty()
+
+expr = input(<span class="st">"Enter the Expression: "</span>)
+<span class="kw">if</span> check_brackets(expr):
+    <span class="nb">print</span>(<span class="st">"The Given Expression is Valid"</span>)
+<span class="kw">else</span>:
+    <span class="nb">print</span>(<span class="st">"The Given Expression is Invalid"</span>)`,
+    explanation:`<b>Bracket Checker using Stack</b> — classic stack application.
+<ul>
+<li>Push opening brackets: ( [ {</li>
+<li>For closing bracket: pop from stack and check matching</li>
+<li>) must match (, ] must match [, } must match {</li>
+<li>Valid if stack is empty at end</li>
+</ul>
+<b>"{5}" → Valid ✓ | "{6]" → Invalid ✗</b>`,
+    steps:["Scan expression left to right","See '(', '[', or '{': push to stack","See ')', ']', or '}': pop and check match","If stack empty when closing bracket found: Invalid","If mismatched pair found: Invalid","After full scan: Valid only if stack is empty"],
+    complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animBrackets"
+  },
+  // 22
+  {
+    id:22, title:"Priority Queue", subtitle:"Max-priority dequeue — highest value removed first",
+    tags:["queue","priority","class"], cat:"Queue", catColor:"#06b6d4",
+    code:`<span class="kw">class</span> <span class="fn">PriorityQueue</span>(object):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.queue = []
+
+    <span class="kw">def</span> <span class="fn">isEmpty</span>(self):
+        <span class="kw">return</span> len(self.queue) == <span class="nm">0</span>
+
+    <span class="kw">def</span> <span class="fn">insert</span>(self, data):
+        self.queue.append(data)
+
+    <span class="kw">def</span> <span class="fn">delete</span>(self):
+        max_val = <span class="nm">0</span>
+        <span class="kw">for</span> i <span class="kw">in</span> range(len(self.queue)):
+            <span class="kw">if</span> self.queue[i] > self.queue[max_val]:
+                max_val = i
+        item = self.queue[max_val]
+        <span class="kw">del</span> self.queue[max_val]
+        <span class="kw">return</span> item
+
+<span class="kw">if</span> __name__ == <span class="st">'__main__'</span>:
+    myQueue = PriorityQueue()
+    myQueue.insert(<span class="nm">12</span>); myQueue.insert(<span class="nm">1</span>)
+    myQueue.insert(<span class="nm">14</span>); myQueue.insert(<span class="nm">7</span>)
+    <span class="nb">print</span>(myQueue)
+    <span class="kw">while not</span> myQueue.isEmpty():
+        <span class="nb">print</span>(myQueue.delete())  <span class="cm"># 14, 12, 7, 1</span>`,
+    explanation:`<b>Priority Queue</b> — removes the element with highest priority (max value) first.
+<ul>
+<li>insert(): just append — O(1)</li>
+<li>delete(): scan for max, remove and return it — O(n)</li>
+<li>While loop removes in order: 14 → 12 → 7 → 1</li>
+<li>Different from normal queue (FIFO) — priority matters!</li>
+</ul>`,
+    steps:["Insert 12, 1, 14, 7 → queue=[12,1,14,7]","delete(): scan → max is 14 at index 2","Remove 14, return 14 → queue=[12,1,7]","delete(): scan → max is 12 at index 0","Remove 12, return 12 → queue=[1,7]","Continue: 7 → 1 (highest always first)"],
+    complexity:[{name:"insert",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"delete",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animPriorityQueue"
+  },
+  // 23
+  {
+    id:23, title:"BST Breadth First Search (BFS)", subtitle:"Level-order traversal using Queue",
+    tags:["BST","BFS","queue","tree"], cat:"Tree", catColor:"#f59e0b",
+    code:`<span class="kw">class</span> <span class="fn">Queue</span>:
+    <span class="kw">def</span> <span class="fn">enqueue</span>(self, value): self.items.append(value)
+    <span class="kw">def</span> <span class="fn">dequeue</span>(self):
+        <span class="kw">if</span> len(self.items) != <span class="nm">0</span>:
+            <span class="kw">return</span> self.items.pop(<span class="nm">0</span>)
+
+<span class="kw">def</span> <span class="fn">BFS</span>(self, root):
+    q = Queue()
+    q.enqueue(root)
+    <span class="kw">while not</span> q.isEmpty():
+        node = q.dequeue()
+        <span class="nb">print</span>(node.data, end=<span class="st">" "</span>)
+        <span class="kw">if</span> node.left <span class="kw">is not None</span>:
+            q.enqueue(node.left)
+        <span class="kw">if</span> node.right <span class="kw">is not None</span>:
+            q.enqueue(node.right)
+
+ls = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="nm">35</span>, <span class="nm">20</span>, <span class="nm">5</span>, <span class="nm">30</span>, <span class="nm">40</span>]
+<span class="cm"># BFS Output: 25 10 35 5 20 30 40</span>`,
+    explanation:`<b>BFS (Breadth First Search)</b> uses a Queue to visit level by level.
+<ul>
+<li>Level 0: 25 (root)</li>
+<li>Level 1: 10, 35</li>
+<li>Level 2: 5, 20, 30, 40</li>
+<li>Enqueue root, then repeatedly: dequeue node, print it, enqueue its children</li>
+</ul>
+<b>Key difference from DFS:</b> BFS uses Queue; DFS uses Stack.`,
+    steps:["Enqueue root (25)","Dequeue 25, print 25, enqueue 10 and 35","Dequeue 10, print 10, enqueue 5 and 20","Dequeue 35, print 35, enqueue 30 and 40","Dequeue 5, print 5 (no children)","Continue level by level...","Output: 25 10 35 5 20 30 40"],
+    complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animBFS"
+  },
+  // 24
+  {
+    id:24, title:"Hash Table", subtitle:"Chaining with 5 buckets — insert, search, display",
+    tags:["hash","chaining","dict"], cat:"Data Structures", catColor:"#7c3aed",
+    code:`<span class="kw">class</span> <span class="fn">Hash</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.buckets = [[], [], [], [], []]
+
+    <span class="kw">def</span> <span class="fn">insert</span>(self, key):
+        bIndex = key % <span class="nm">5</span>
+        self.buckets[bIndex].append(key)
+        <span class="nb">print</span>(key, <span class="st">"Inserted in Bucket No."</span>, bIndex+<span class="nm">1</span>)
+
+    <span class="kw">def</span> <span class="fn">search</span>(self, key):
+        bIndex = key % <span class="nm">5</span>
+        <span class="kw">if</span> key <span class="kw">in</span> self.buckets[bIndex]:
+            <span class="nb">print</span>(key, <span class="st">"present in bucket No."</span>, bIndex+<span class="nm">1</span>)
+        <span class="kw">else</span>:
+            <span class="nb">print</span>(key, <span class="st">"is not present in any of the buckets"</span>)
+
+keys = [<span class="nm">10</span>, <span class="nm">18</span>, <span class="nm">30</span>, <span class="nm">4</span>, <span class="nm">25</span>]
+<span class="cm"># 10%5=0 → Bucket 1</span>
+<span class="cm"># 18%5=3 → Bucket 4</span>
+<span class="cm"># 30%5=0 → Bucket 1</span>
+<span class="cm"># 4%5=4  → Bucket 5</span>
+<span class="cm"># 25%5=0 → Bucket 1</span>`,
+    explanation:`<b>Hash Table with Chaining</b> — uses modulo to map keys to buckets.
+<ul>
+<li>Hash function: key % 5</li>
+<li>5 buckets (lists): index 0 to 4</li>
+<li>Chaining: multiple keys can go to same bucket (as a list)</li>
+<li>insert: bucket = key%5, append key to that bucket</li>
+<li>search: compute same bucket, check if key is in it</li>
+</ul>`,
+    steps:["10 % 5 = 0 → Bucket 1 (index 0)","18 % 5 = 3 → Bucket 4 (index 3)","30 % 5 = 0 → Bucket 1 (collision! same bucket as 10)","4 % 5 = 4 → Bucket 5 (index 4)","25 % 5 = 0 → Bucket 1 (another collision)","Bucket 1: [10, 30, 25]; Bucket 4: [18]; Bucket 5: [4]"],
+    complexity:[{name:"insert",best:"O(1)",avg:"O(1)",worst:"O(n)"},{name:"search",best:"O(1)",avg:"O(1)",worst:"O(n)"}],
+    animFn: "animHash"
+  },
+  // 25 — Fibonacci array (IDLE version)
+  {
+    id:25, title:"Fibonacci Series (IDLE, alternate)", subtitle:"Iterative fibonacci using list in IDLE",
+    tags:["fibonacci","list","IDLE"], cat:"Recursion/Fib", catColor:"#10b981",
+    code:`f = [<span class="nm">0</span>, <span class="nm">1</span>]
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">2</span>, n+<span class="nm">1</span>):
+    f.append(f[i-<span class="nm">1</span>] + f[i-<span class="nm">2</span>])
+<span class="nb">print</span>(f[<span class="nm">0</span>], f[<span class="nm">1</span>])  <span class="cm"># 0 1</span>
+
+<span class="cm"># Or: using append</span>
+a = []
+a.append(<span class="nm">0</span>)
+a.append(<span class="nm">1</span>)
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">2</span>, n+<span class="nm">1</span>):
+    a.append(a[i-<span class="nm">1</span>] + a[i-<span class="nm">2</span>])
+<span class="nb">print</span>(<span class="st">"The Fibonacci series is:"</span>, a)
+
+<span class="cm"># For n=5: [0, 1, 1, 2, 3, 5]</span>`,
+    explanation:`<b>Another Fibonacci implementation</b> — starts with [0,1] pre-seeded.
+<ul>
+<li>Initialize f=[0, 1] (first two values)</li>
+<li>Loop from i=2 to n, appending f[i-1]+f[i-2]</li>
+<li>Slightly cleaner than Program 4 (no if n>1 check needed)</li>
+</ul>`,
+    steps:["Start: f=[0,1]","i=2: f[1]+f[0]=1+0=1 → f=[0,1,1]","i=3: f[2]+f[1]=1+1=2 → f=[0,1,1,2]","i=4: 2+1=3 → f=[0,1,1,2,3]","i=5: 3+2=5 → f=[0,1,1,2,3,5]","Print complete series"],
+    complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animFibIterative2"
+  },
+  // 26 — Linked list with search (page 6)
+  {
+    id:26, title:"Linked List — Search & Delete", subtitle:"Comprehensive linked list with all operations",
+    tags:["linked list","search","delete"], cat:"Data Structures", catColor:"#7c3aed",
+    code:`<span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, item):
+        self.item = item
+        self.next = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">is_empty</span>(self):
+        <span class="kw">return</span> self.head <span class="kw">is None</span>
+
+    <span class="kw">def</span> <span class="fn">add</span>(self, item):
+        <span class="kw">if</span> self.is_empty():
+            self.head = Node(item)
+        <span class="kw">else</span>:
+            temp = self.head
+            <span class="kw">while</span> temp.next <span class="kw">is not None</span>:
+                temp = temp.next
+            temp.next = Node(item)  <span class="cm"># add to end</span>
+
+    <span class="kw">def</span> <span class="fn">find</span>(self, item):
+        temp = self.head
+        <span class="kw">while</span> temp <span class="kw">is not None</span>:
+            <span class="kw">if</span> temp.item == item:
+                <span class="kw">return</span> <span class="kw">True</span>
+            temp = temp.next
+        <span class="kw">return</span> <span class="kw">False</span>`,
+    explanation:`<b>Linked List — add to end, search, display.</b>
+<ul>
+<li>add(): if empty, set head. Else traverse to last node, set its next.</li>
+<li>find(): traverse list, return True if item found</li>
+<li>is_empty(): head is None</li>
+<li>Key: traverse using temp = temp.next until temp.next is None</li>
+</ul>`,
+    steps:["Create empty LinkedList (head=None)","add(10): head=Node(10)","add(20): traverse to end, 10.next=Node(20)","add(30): traverse, 20.next=Node(30)","List: 10→20→30→None","find(20): 10≠20, 20==20 → return True"],
+    complexity:[{name:"add (end)",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"find",best:"O(1)",avg:"O(n)",worst:"O(n)"}],
+    animFn: "animLinkedList2"
+  },
+  // 27 — Page 6 (tree/linked) 
+  {
+    id:27, title:"Fibonacci (Combined — Series + Value)", subtitle:"Both iterative series and recursive single value",
+    tags:["fibonacci","combined","both"], cat:"Recursion/Fib", catColor:"#10b981",
+    code:`<span class="cm"># Method 1: Iterative — full series</span>
+n = int(input(<span class="st">"Enter number of terms: "</span>))
+f = []
+f.append(<span class="nm">0</span>)
+<span class="kw">if</span> n > <span class="nm">1</span>:
+    f.append(<span class="nm">1</span>)
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">2</span>, n):
+    f.append(f[i-<span class="nm">1</span>] + f[i-<span class="nm">2</span>])
+<span class="nb">print</span>(<span class="st">"Fibonacci series:"</span>, f)
+
+<span class="cm"># Method 2: Recursive — single value</span>
+<span class="kw">def</span> <span class="fn">fib</span>(n):
+    <span class="kw">if</span> n <= <span class="nm">1</span>:
+        <span class="kw">return</span> n
+    <span class="kw">return</span> fib(n-<span class="nm">1</span>) + fib(n-<span class="nm">2</span>)
+
+n = int(input(<span class="st">"Enter the term: "</span>))
+<span class="nb">print</span>(<span class="st">"The Fibonacci value is:"</span>, fib(n))
+
+<span class="cm"># n=8 series: [0,1,1,2,3,5,8,13]</span>
+<span class="cm"># fib(9) = 34</span>`,
+    explanation:`<b>Complete Fibonacci reference — both methods together.</b>
+<ul>
+<li><b>Iterative series</b>: fills a list, O(n) time, best for printing all terms</li>
+<li><b>Recursive single value</b>: elegant but O(2ⁿ), good for single values</li>
+<li>fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5...</li>
+</ul>
+<b>Exam tip:</b> Know both — iterative is faster, recursive is simpler to write.`,
+    steps:["n=8 iterative: build list step by step","[0]→[0,1]→[0,1,1]→...→[0,1,1,2,3,5,8,13]","Recursive fib(9): calls fib(8)+fib(7)","fib(8) calls fib(7)+fib(6)...","Base case: fib(0)=0, fib(1)=1","Results sum up: fib(9)=34"],
+    complexity:[{name:"Iterative",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Recursive",best:"O(2ⁿ)",avg:"O(2ⁿ)",worst:"O(2ⁿ)"}],
+    animFn: "animFibCombined"
+  }
+];
+
+// ===================== BUILD UI =====================
+const catColors = { "Data Structures":"#7c3aed","Queue":"#06b6d4","Searching":"#f59e0b","Stack":"#7c3aed","Sorting":"#ef4444","Tree":"#f59e0b","Recursion/Fib":"#10b981","OOP":"#06b6d4" };
+const cats = [...new Set(programs.map(p=>p.cat))];
+
+function buildSidebar(){
+  const sb = document.getElementById('sidebar');
+  const ms = document.getElementById('mobileSelect');
+  cats.forEach(cat=>{
+    const catProgs = programs.filter(p=>p.cat===cat);
+    const sec = document.createElement('div');
+    sec.className = 'sidebar-section';
+    sec.textContent = cat;
+    sb.appendChild(sec);
+    catProgs.forEach(p=>{
+      const item = document.createElement('div');
+      item.className = 'sidebar-item';
+      item.id = 'sb-'+p.id;
+      item.innerHTML = `<span class="num">${String(p.id).padStart(2,'0')}</span><span class="cat-dot" style="background:${catColors[p.cat]||'#7c3aed'}"></span>${p.title}`;
+      item.onclick = ()=>switchProgram(p.id);
+      sb.appendChild(item);
+      const opt = document.createElement('option');
+      opt.value=p.id; opt.textContent=`${p.id}. ${p.title}`;
+      ms.appendChild(opt);
+    });
+  });
+}
+
+function buildCards(){
+  const mc = document.getElementById('mainContent');
+  programs.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='program-card';
+    card.id='card-'+p.id;
+    const tags = p.tags.map(t=>`<span class="prog-tag" style="background:${catColors[p.cat]}22;border:1px solid ${catColors[p.cat]}55;color:${catColors[p.cat]}">${t}</span>`).join('');
+    const steps = p.steps.map(s=>`<li>${s}</li>`).join('');
+    const complexity = p.complexity.map(c=>`<tr><td>${c.name}</td><td>${c.best}</td><td>${c.avg}</td><td>${c.worst}</td></tr>`).join('');
+    card.innerHTML = `
+      <div class="prog-header">
+        <div class="prog-number">${String(p.id).padStart(2,'0')}</div>
+        <div>
+          <div class="prog-title">${p.title}</div>
+          <div class="prog-subtitle">${p.subtitle}</div>
+          <div>${tags}</div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(${p.id},'code',this)">💻 Code</button>
+        <button class="tab-btn" onclick="switchTab(${p.id},'explain',this)">📖 Explanation</button>
+        <button class="tab-btn" onclick="switchTab(${p.id},'algo',this)">📋 Algorithm</button>
+        <button class="tab-btn" onclick="switchTab(${p.id},'example',this)">🧪 Example</button>
+        <button class="tab-btn" onclick="switchTab(${p.id},'anim',this)">▶ Animation</button>
+        <button class="tab-btn" onclick="switchTab(${p.id},'complexity',this)">⏱ Complexity</button>
+      </div>
+      <div class="tab-content active" id="tab-${p.id}-code">
+        <div class="code-block"><pre>${p.code}</pre></div>
+        ${p.examTip ? `<div class="exam-tip"><strong>🎯 Exam Tip:</strong> ${p.examTip}</div>` : ''}
+      </div>
+      <div class="tab-content" id="tab-${p.id}-explain">
+        ${p.realWorld ? `<div class="real-world"><strong>🌍 Real World:</strong> ${p.realWorld}</div>` : ''}
+        <div class="explain-section">
+          <h3>📌 What is this? (Simple English)</h3>
+          ${p.simple}
+        </div>
+        <div class="explain-section">
+          <h3>🪜 How the code works — line by line</h3>
+          <ol class="step-list">${steps}</ol>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-${p.id}-algo">
+        <div class="algo-block">
+          <div class="algo-title">📋 Algorithm — Write this in exam</div>
+          ${p.algorithm}
+        </div>
+        ${p.examTip ? `<div class="exam-tip"><strong>🎯 Exam Tip:</strong> ${p.examTip}</div>` : ''}
+      </div>
+      <div class="tab-content" id="tab-${p.id}-example">
+        ${p.example}
+      </div>
+      <div class="tab-content" id="tab-${p.id}-anim">
+        <div class="anim-area" id="anim-${p.id}">
+          <div style="text-align:center;color:var(--muted);padding:30px">Press Play button after tab loads</div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-${p.id}-complexity">
+        <div class="explain-section">
+          <h3>⏱ Time & Space Complexity</h3>
+          <table class="complexity-table">
+            <tr><th>Operation</th><th>Best</th><th>Average</th><th>Worst</th></tr>
+            ${complexity}
+          </table>
+        </div>
+        ${p.complexityNote ? `<div class="info-box">${p.complexityNote}</div>` : ''}
+      </div>
+    `;
+    mc.appendChild(card);
+  });
+}
+
+function switchProgram(id){
+  document.querySelectorAll('.program-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  const card = document.getElementById('card-'+id);
+  const sb = document.getElementById('sb-'+id);
+  if(card) card.classList.add('active');
+  if(sb) sb.classList.add('active');
+  document.getElementById('mobileSelect').value=id;
+  document.getElementById('mainContent').scrollTop=0;
+}
+
+function switchTab(progId, tab, btn){
+  document.querySelectorAll(`#card-${progId} .tab-content`).forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll(`#card-${progId} .tab-btn`).forEach(b=>b.classList.remove('active'));
+  document.getElementById(`tab-${progId}-${tab}`).classList.add('active');
+  btn.classList.add('active');
+  if(tab==='anim') initAnim(progId);
+}
+
+// ===================== ANIMATIONS =====================
+function initAnim(id){
+  const area = document.getElementById('anim-'+id);
+  const prog = programs.find(p=>p.id===id);
+  if(!prog) return;
+  const fn = prog.animFn;
+  if(fn && window[fn]) window[fn](area, id);
+  else area.innerHTML = `<div style="color:var(--muted);text-align:center;padding:20px">Interactive animation for <b>${prog.title}</b></div>${buildDefaultAnim(prog)}`;
+}
+
+function buildDefaultAnim(prog){
+  return `<div class="explain-section" style="margin-top:12px"><h3>💡 Key points to remember</h3>${prog.explanation}</div>`;
+}
+
+// ANIMATION FUNCTIONS
+window.animDataStructures = function(area){
+  area.innerHTML = `
+    <h3>// Data Structures Visualizer</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="animDS_step(this)">▶ Show All</button>
+    </div>
+    <div id="ds-viz" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+  `;
+};
+window.animDS_step = function(btn){
+  const v = document.getElementById('ds-viz');
+  v.innerHTML = `
+    <div class="explain-section"><h3 style="color:#10b981">📋 List</h3><div class="array-viz">${[80,85,90].map((n,i)=>`<div class="arr-box sorted">${n}<span class="idx">[${i}]</span></div>`).join('')}</div><p style="font-size:0.8rem">marks = [80, 85, 90]<br>Ordered, mutable, allows duplicates</p></div>
+    <div class="explain-section"><h3 style="color:#f59e0b">🔷 Set</h3><div class="queue-viz">${['Maths','Science','Computer'].map(s=>`<div class="queue-item">${s}</div>`).join('')}</div><p style="font-size:0.8rem">subjects = {"Maths","Science","Computer"}<br>Unordered, no duplicates</p></div>
+    <div class="explain-section"><h3 style="color:#7c3aed">🔗 Tuple</h3><div class="array-viz">${[7,'July',2008].map((n,i)=>`<div class="arr-box highlight">${n}</div>`).join('')}</div><p style="font-size:0.8rem">dob = (7, "July", 2008)<br>Ordered, IMMUTABLE</p></div>
+    <div class="explain-section"><h3 style="color:#06b6d4">📖 Dictionary</h3><div style="font-family:monospace;font-size:0.82rem;line-height:1.8">{"Name": "Tarang"}<br>{"Age": 17}<br>{"DOB": "7 July 2008"}</div><p style="font-size:0.8rem">Key-value pairs, fast lookup</p></div>
+  `;
+};
+
+window.animQueue = function(area){
+  let q = [];
+  area.innerHTML = `
+    <h3>// Queue FIFO Visualizer</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="qEnqueue()">Enqueue →</button>
+      <button class="btn btn-secondary" onclick="qDequeue()">← Dequeue</button>
+      <button class="btn btn-green" onclick="qPeek()">Peek</button>
+      <button class="btn btn-secondary" onclick="qReset()">Reset</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin:8px 0">
+      <span style="font-size:0.75rem;color:var(--muted);font-family:monospace">FRONT →</span>
+      <div id="q-viz" class="queue-viz"></div>
+      <span style="font-size:0.75rem;color:var(--muted);font-family:monospace">← REAR</span>
+    </div>
+    <div class="step-log" id="q-log"></div>
+  `;
+  const names = ['Aarav','Rohan','Meera','Kunal','Anaya'];
+  let ni=0;
+  window.qEnqueue=()=>{
+    if(ni>=names.length){log('q-log','All names enqueued!');return;}
+    q.push(names[ni++]);
+    render();
+    log('q-log',`Enqueue: ${q[q.length-1]} → Queue size: ${q.length}`);
+  };
+  window.qDequeue=()=>{
+    if(!q.length){log('q-log','Queue is empty!');return;}
+    const r=q.shift();
+    render();
+    log('q-log',`Dequeue: ${r} removed from front. Size: ${q.length}`);
+  };
+  window.qPeek=()=>{
+    if(!q.length){log('q-log','Queue is empty!');return;}
+    log('q-log',`Peek: Front = ${q[0]} (not removed)`);
+  };
+  window.qReset=()=>{q=[];ni=0;render();};
+  function render(){
+    document.getElementById('q-viz').innerHTML=q.map(n=>`<div class="queue-item">${n}</div>`).join('')||'<span style="color:var(--muted);font-size:0.8rem">empty</span>';
+  }
+};
+
+window.animBinarySearch = function(area){
+  const arr=[2,3,4,10,40];
+  let step=0,steps=[],found=-1;
+  area.innerHTML=`
+    <h3>// Binary Search Animation</h3>
+    <div class="input-row">
+      <label>Search for:</label>
+      <input class="num-input" id="bs-key" value="10" type="number">
+      <button class="btn btn-primary" onclick="bsStart()">▶ Start</button>
+      <button class="btn btn-secondary" onclick="bsNext()">Next Step →</button>
+    </div>
+    <div id="bs-arr" class="array-viz" style="margin:16px 0"></div>
+    <div style="display:flex;gap:20px;margin:8px 0;font-family:monospace;font-size:0.82rem">
+      <span>low: <span id="bs-low" style="color:var(--green)">-</span></span>
+      <span>mid: <span id="bs-mid" style="color:var(--accent3)">-</span></span>
+      <span>high: <span id="bs-high" style="color:var(--red)">-</span></span>
+    </div>
+    <div class="step-log" id="bs-log"></div>
+  `;
+  function render(lo,md,hi,foundIdx){
+    document.getElementById('bs-arr').innerHTML=arr.map((n,i)=>{
+      let cls='arr-box';
+      if(i===foundIdx) cls+=' found';
+      else if(i===md) cls+=' mid';
+      else if(i===lo||i===hi) cls+=' highlight';
+      return `<div class="${cls}">${n}<span class="idx">${i}</span></div>`;
+    }).join('');
+    document.getElementById('bs-low').textContent=lo>=0?lo:'-';
+    document.getElementById('bs-mid').textContent=md>=0?md:'-';
+    document.getElementById('bs-high').textContent=hi>=0?hi:'-';
+  }
+  window.bsStart=()=>{
+    const key=parseInt(document.getElementById('bs-key').value)||10;
+    steps=[];found=-1;
+    let lo=0,hi=arr.length-1;
+    while(lo<=hi){
+      let mid=Math.floor((lo+hi)/2);
+      steps.push({lo,mid,hi,key,val:arr[mid],found:-1});
+      if(arr[mid]===key){steps.push({lo,mid,hi,key,val:arr[mid],found:mid});break;}
+      else if(arr[mid]<key) lo=mid+1;
+      else hi=mid-1;
+    }
+    if(steps[steps.length-1]?.found===-1) steps.push({lo,hi:lo-1,mid:-1,key,val:-1,found:-2});
+    step=0;
+    render(-1,-1,-1,-1);
+    document.getElementById('bs-log').innerHTML='';
+    log('bs-log',`Searching for ${key} in [${arr}]. Array length=${arr.length}`);
+  };
+  window.bsNext=()=>{
+    if(!steps.length){window.bsStart();return;}
+    if(step>=steps.length){log('bs-log','Search complete! Press Start again.');return;}
+    const s=steps[step++];
+    if(s.found>=0){render(s.lo,s.mid,s.hi,s.found);log('bs-log',`✅ Found ${s.key} at index ${s.found}!`);}
+    else if(s.found===-2){render(-1,-1,-1,-1);log('bs-log',`❌ ${s.key} not found in array`);}
+    else{
+      render(s.lo,s.mid,s.hi,-1);
+      if(s.val<s.key) log('bs-log',`a[${s.mid}]=${s.val} < ${s.key} → move low to ${s.mid+1}`);
+      else if(s.val>s.key) log('bs-log',`a[${s.mid}]=${s.val} > ${s.key} → move high to ${s.mid-1}`);
+      else log('bs-log',`a[${s.mid}]=${s.val} == ${s.key} → checking...`);
+    }
+  };
+  window.bsStart();
+};
+
+window.animFibIterative = function(area){
+  area.innerHTML=`
+    <h3>// Fibonacci Series Builder</h3>
+    <div class="input-row">
+      <label>n =</label>
+      <input class="num-input" id="fib-n" value="8" type="number" min="1" max="15">
+      <button class="btn btn-primary" onclick="fibBuild()">▶ Build Series</button>
+    </div>
+    <div id="fib-viz" class="array-viz" style="flex-wrap:wrap;gap:6px;margin:16px 0"></div>
+    <div class="step-log" id="fib-log"></div>
+  `;
+  window.fibBuild=async()=>{
+    const n=Math.min(parseInt(document.getElementById('fib-n').value)||8,15);
+    const f=[];
+    const viz=document.getElementById('fib-viz');
+    const logEl=document.getElementById('fib-log');
+    viz.innerHTML=''; logEl.innerHTML='';
+    f.push(0); render(f,'new',0);
+    await sleep(400);
+    if(n>1){f.push(1);render(f,'new',1);await sleep(400);}
+    for(let i=2;i<n;i++){
+      const val=f[i-1]+f[i-2];
+      f.push(val);
+      render(f,'new',i);
+      log('fib-log',`f[${i}] = f[${i-1}](${f[i-1]}) + f[${i-2}](${f[i-2]}) = ${val}`);
+      await sleep(500);
+    }
+    log('fib-log',`✅ Complete: [${f}]`);
+  };
+  function render(f,cls,newIdx){
+    document.getElementById('fib-viz').innerHTML=f.map((n,i)=>`<div class="arr-box ${i===newIdx?'found':'sorted'}">${n}<span class="idx">[${i}]</span></div>`).join('');
+  }
+};
+
+window.animStack = function(area){
+  let stk=[];
+  area.innerHTML=`
+    <h3>// Stack LIFO Visualizer</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="stkPush()">Push</button>
+      <button class="btn btn-secondary" onclick="stkPop()">Pop</button>
+      <button class="btn btn-green" onclick="stkPeek()">Peek</button>
+      <button class="btn btn-secondary" onclick="stkReset()">Reset</button>
+    </div>
+    <div style="display:flex;gap:20px;align-items:flex-end">
+      <div>
+        <div style="font-size:0.7rem;color:var(--muted);font-family:monospace;margin-bottom:4px">↑ TOP</div>
+        <div id="stk-viz" class="stack-viz"></div>
+        <div style="font-size:0.7rem;color:var(--muted);font-family:monospace;margin-top:4px">BOTTOM ↓</div>
+      </div>
+      <div>
+        <div class="explain-section" style="min-width:180px">
+          <h3>Stack info</h3>
+          <p id="stk-info">Empty stack</p>
+        </div>
+      </div>
+    </div>
+    <div class="step-log" id="stk-log"></div>
+  `;
+  const items=['A','B','C','D','E'];let ni=0;
+  window.stkPush=()=>{
+    if(ni>=items.length){log('stk-log','No more items!');return;}
+    stk.push(items[ni++]);render();log('stk-log',`push('${stk[stk.length-1]}') → stack size: ${stk.length}`);
+  };
+  window.stkPop=()=>{
+    if(!stk.length){log('stk-log','Stack is empty!');return;}
+    const r=stk.pop();render();log('stk-log',`pop() → removed: '${r}', size: ${stk.length}`);
+  };
+  window.stkPeek=()=>{
+    if(!stk.length){log('stk-log','Stack is empty!');return;}
+    log('stk-log',`peek() → top: '${stk[stk.length-1]}' (not removed)`);
+  };
+  window.stkReset=()=>{stk=[];ni=0;render();};
+  function render(){
+    document.getElementById('stk-viz').innerHTML=stk.map(i=>`<div class="stack-item">${i}</div>`).join('')||'<div style="color:var(--muted);font-size:0.8rem">empty</div>';
+    document.getElementById('stk-info').innerHTML=`Size: ${stk.length}<br>isEmpty: ${stk.length===0}<br>Top: ${stk.length?stk[stk.length-1]:'N/A'}`;
+  }
+};
+
+window.animBubbleSort = function(area){
+  let arr=[64,34,25,12,22,11,90], original=[...arr];
+  area.innerHTML=`
+    <h3>// Bubble Sort Animation</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="bubblePlay()">▶ Auto Play</button>
+      <button class="btn btn-secondary" onclick="bubbleStep()">Step →</button>
+      <button class="btn btn-secondary" onclick="bubbleReset()">↺ Reset</button>
+    </div>
+    <div id="bub-viz" class="array-viz" style="margin:16px 0"></div>
+    <div class="step-log" id="bub-log"></div>
+  `;
+  let i=0,j=0,running=false;
+  function render(jj=-1,swapped=false){
+    document.getElementById('bub-viz').innerHTML=arr.map((n,idx)=>{
+      let cls='arr-box';
+      if(idx===jj||idx===jj+1) cls+=swapped?' found':' compare';
+      return `<div class="${cls}">${n}<span class="idx">${idx}</span></div>`;
+    }).join('');
+  }
+  window.bubbleReset=()=>{arr=[...original];i=0;j=0;running=false;render();document.getElementById('bub-log').innerHTML='';};
+  window.bubbleStep=()=>{
+    if(i>=arr.length){log('bub-log','✅ Fully sorted: ['+arr+']');return;}
+    if(j<arr.length-i-1){
+      let swapped=false;
+      if(arr[j]>arr[j+1]){let t=arr[j];arr[j]=arr[j+1];arr[j+1]=t;swapped=true;}
+      render(j,swapped);
+      log('bub-log',`Pass ${i+1}, j=${j}: ${swapped?'SWAP '+arr[j+1]+','+arr[j]:'no swap ('+arr[j]+'≤'+arr[j+1]+')'}`);
+      j++;
+    }else{j=0;i++;}
+  };
+  window.bubblePlay=async()=>{
+    window.bubbleReset();
+    for(let ii=0;ii<arr.length;ii++){
+      for(let jj=0;jj<arr.length-ii-1;jj++){
+        let swapped=false;
+        if(arr[jj]>arr[jj+1]){let t=arr[jj];arr[jj]=arr[jj+1];arr[jj+1]=t;swapped=true;}
+        render(jj,swapped);
+        log('bub-log',`Pass ${ii+1}: j=${jj} → ${swapped?'swapped':'no swap'}`);
+        await sleep(350);
+      }
+    }
+    render();log('bub-log','✅ Done! Sorted: ['+arr+']');
+  };
+  render();
+};
+
+window.animSelectionSort = function(area){
+  let arr=[64,25,12,22,11],original=[...arr];
+  area.innerHTML=`
+    <h3>// Selection Sort Animation</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="selPlay()">▶ Auto Play</button>
+      <button class="btn btn-secondary" onclick="selReset()">↺ Reset</button>
+    </div>
+    <div id="sel-viz" class="array-viz" style="margin:16px 0"></div>
+    <div class="step-log" id="sel-log"></div>
+  `;
+  function render(cur=-1,minIdx=-1,sortedTo=-1){
+    document.getElementById('sel-viz').innerHTML=arr.map((n,idx)=>{
+      let cls='arr-box';
+      if(idx<=sortedTo) cls+=' sorted';
+      else if(idx===minIdx) cls+=' found';
+      else if(idx===cur) cls+=' compare';
+      return `<div class="${cls}">${n}<span class="idx">${idx}</span></div>`;
+    }).join('');
+  }
+  window.selReset=()=>{arr=[...original];render();document.getElementById('sel-log').innerHTML='';};
+  window.selPlay=async()=>{
+    window.selReset();
+    for(let i=0;i<arr.length;i++){
+      let minIdx=i;
+      for(let j=i+1;j<arr.length;j++){
+        render(j,minIdx,i-1);
+        await sleep(300);
+        if(arr[j]<arr[minIdx]) minIdx=j;
+      }
+      let t=arr[i];arr[i]=arr[minIdx];arr[minIdx]=t;
+      render(-1,-1,i);
+      log('sel-log',`Pass ${i+1}: min=${arr[i]} swapped to position ${i}`);
+      await sleep(400);
+    }
+    log('sel-log','✅ Sorted: ['+arr+']');
+  };
+  render();
+};
+
+window.animInsertionSort = function(area){
+  let arr=[12,11,13,5,6],original=[...arr];
+  area.innerHTML=`
+    <h3>// Insertion Sort Animation</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="insPlay()">▶ Auto Play</button>
+      <button class="btn btn-secondary" onclick="insReset()">↺ Reset</button>
+    </div>
+    <div id="ins-viz" class="array-viz" style="margin:16px 0"></div>
+    <div class="step-log" id="ins-log"></div>
+  `;
+  function render(keyIdx=-1,sortedTo=-1){
+    document.getElementById('ins-viz').innerHTML=arr.map((n,idx)=>{
+      let cls='arr-box';
+      if(idx<sortedTo) cls+=' sorted';
+      else if(idx===keyIdx) cls+=' found';
+      return `<div class="${cls}">${n}<span class="idx">${idx}</span></div>`;
+    }).join('');
+  }
+  window.insReset=()=>{arr=[...original];render();document.getElementById('ins-log').innerHTML='';};
+  window.insPlay=async()=>{
+    window.insReset();
+    for(let i=1;i<arr.length;i++){
+      let key=arr[i],j=i-1;
+      render(i,i);
+      log('ins-log',`i=${i}: key=${key}`);
+      await sleep(500);
+      while(j>=0&&arr[j]>key){
+        arr[j+1]=arr[j];j--;
+        render(j+1,i);await sleep(350);
+      }
+      arr[j+1]=key;
+      render(-1,i+1);
+      log('ins-log',`Inserted ${key} at position ${j+1}`);
+      await sleep(400);
+    }
+    log('ins-log','✅ Sorted: ['+arr+']');
+  };
+  render();
+};
+
+window.animLinearSearch = function(area){
+  const arr=[10,20,30,40,50];
+  area.innerHTML=`
+    <h3>// Linear Search Animation</h3>
+    <div class="input-row">
+      <label>Search:</label>
+      <input class="num-input" id="ls-key" value="40" type="number">
+      <button class="btn btn-primary" onclick="lsPlay()">▶ Search</button>
+    </div>
+    <div id="ls-viz" class="array-viz" style="margin:16px 0"></div>
+    <div class="step-log" id="ls-log"></div>
+  `;
+  function render(cur,found=-1){
+    document.getElementById('ls-viz').innerHTML=arr.map((n,i)=>{
+      let cls='arr-box';
+      if(i===found) cls+=' found';
+      else if(i===cur) cls+=' compare';
+      else if(i<cur) cls+=' sorted';
+      return `<div class="${cls}">${n}<span class="idx">${i}</span></div>`;
+    }).join('');
+  }
+  window.lsPlay=async()=>{
+    const key=parseInt(document.getElementById('ls-key').value)||40;
+    document.getElementById('ls-log').innerHTML='';
+    log('ls-log',`Linear search for ${key} in [${arr}]`);
+    for(let i=0;i<arr.length;i++){
+      render(i);
+      await sleep(500);
+      if(arr[i]===key){render(i,i);log('ls-log',`✅ Found ${key} at index ${i} (location ${i+1})`);return;}
+      else log('ls-log',`a[${i}]=${arr[i]} ≠ ${key}`);
+    }
+    log('ls-log',`❌ ${key} not found`);
+  };
+  render(-1);
+};
+
+window.animDFS = function(area){
+  area.innerHTML=`
+    <h3>// BST + DFS Traversal</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="dfsPlay()">▶ Run DFS</button>
+    </div>
+    <div style="margin:16px 0">
+      <div class="tree-level"><div class="tree-node" id="tn-25">25</div></div>
+      <div class="tree-level"><div class="tree-node" id="tn-10">10</div><div class="tree-node" id="tn-35">35</div></div>
+      <div class="tree-level"><div class="tree-node" id="tn-5">5</div><div class="tree-node" id="tn-20">20</div><div class="tree-node" id="tn-30">30</div><div class="tree-node" id="tn-40">40</div></div>
+    </div>
+    <div class="step-log" id="dfs-log"></div>
+    <div style="margin-top:8px;font-family:monospace;font-size:0.8rem">DFS order: <span id="dfs-order" style="color:var(--accent2)"></span></div>
+  `;
+  window.dfsPlay=async()=>{
+    const order=[25,10,5,20,35,30,40];
+    document.getElementById('dfs-log').innerHTML='';
+    document.getElementById('dfs-order').textContent='';
+    document.querySelectorAll('.tree-node').forEach(n=>n.classList.remove('visited','current'));
+    let res=[];
+    for(let n of order){
+      const el=document.getElementById('tn-'+n);
+      if(el){el.classList.add('current');await sleep(600);el.classList.remove('current');el.classList.add('visited');}
+      res.push(n);
+      document.getElementById('dfs-order').textContent=res.join(' → ');
+      log('dfs-log',`Visit: ${n}`);
+      await sleep(200);
+    }
+    log('dfs-log','✅ DFS complete!');
+  };
+};
+
+window.animBFS = function(area){
+  area.innerHTML=`
+    <h3>// BST + BFS (Level Order) Traversal</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="bfsPlay()">▶ Run BFS</button>
+    </div>
+    <div style="margin:16px 0">
+      <div style="font-size:0.72rem;color:var(--muted);font-family:monospace;margin-bottom:4px">Level 0:</div>
+      <div class="tree-level"><div class="tree-node" id="bn-25">25</div></div>
+      <div style="font-size:0.72rem;color:var(--muted);font-family:monospace;margin-top:8px;margin-bottom:4px">Level 1:</div>
+      <div class="tree-level"><div class="tree-node" id="bn-10">10</div><div class="tree-node" id="bn-35">35</div></div>
+      <div style="font-size:0.72rem;color:var(--muted);font-family:monospace;margin-top:8px;margin-bottom:4px">Level 2:</div>
+      <div class="tree-level"><div class="tree-node" id="bn-5">5</div><div class="tree-node" id="bn-20">20</div><div class="tree-node" id="bn-30">30</div><div class="tree-node" id="bn-40">40</div></div>
+    </div>
+    <div class="step-log" id="bfs-log"></div>
+    <div style="margin-top:8px;font-family:monospace;font-size:0.8rem">BFS order: <span id="bfs-order" style="color:var(--accent2)"></span></div>
+  `;
+  window.bfsPlay=async()=>{
+    const order=[25,10,35,5,20,30,40];
+    document.getElementById('bfs-log').innerHTML='';
+    document.getElementById('bfs-order').textContent='';
+    document.querySelectorAll('[id^="bn-"]').forEach(n=>n.classList.remove('visited','current'));
+    let res=[];
+    for(let n of order){
+      const el=document.getElementById('bn-'+n);
+      if(el){el.classList.add('current');await sleep(600);el.classList.remove('current');el.classList.add('visited');}
+      res.push(n);
+      document.getElementById('bfs-order').textContent=res.join(' → ');
+      log('bfs-log',`Visit: ${n} (level ${res.length<=1?0:res.length<=3?1:2})`);
+      await sleep(200);
+    }
+    log('bfs-log','✅ BFS: visits level by level (unlike DFS)');
+  };
+};
+
+window.animLinkedList = function(area){
+  let ll=[80,50,20];
+  area.innerHTML=`
+    <h3>// Linked List Visualizer</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="llAdd()">Add at Begin</button>
+      <button class="btn btn-secondary" onclick="llDelete()">Delete 50</button>
+      <button class="btn btn-secondary" onclick="llReset()">↺ Reset</button>
+    </div>
+    <div id="ll-viz" class="ll-viz" style="margin:16px 0"></div>
+    <div class="step-log" id="ll-log"></div>
+  `;
+  const extras=[70,90,60];let ni=0;
+  window.llAdd=()=>{
+    if(ni>=extras.length){log('ll-log','No more items');return;}
+    ll.unshift(extras[ni++]);render();log('ll-log',`add_begin(${ll[0]}): new head → ${ll[0]}`);
+  };
+  window.llDelete=()=>{
+    const idx=ll.indexOf(50);
+    if(idx===-1){log('ll-log','50 not found');return;}
+    ll.splice(idx,1);render();log('ll-log','delete_by_value(50): 50 removed, pointers updated');
+  };
+  window.llReset=()=>{ll=[80,50,20];ni=0;render();};
+  function render(){
+    const v=document.getElementById('ll-viz');
+    v.innerHTML=ll.map((n,i)=>`<div class="ll-node"><div class="ll-box">${n}</div>${i<ll.length-1?'<span class="ll-arrow">→</span>':''}</div>`).join('')+'<span class="ll-null">→ None</span>';
+  }
+  render();
+};
+
+window.animLinkedList2 = window.animLinkedList;
+
+window.animFibRecursive = function(area){
+  area.innerHTML=`
+    <h3>// Fibonacci Recursive Call Tree</h3>
+    <div class="input-row">
+      <label>fib(n), n=</label>
+      <input class="num-input" id="fr-n" value="5" type="number" min="0" max="7">
+      <button class="btn btn-primary" onclick="frShow()">▶ Show Tree</button>
+    </div>
+    <div id="fr-tree" class="fib-tree" style="padding:10px"></div>
+  `;
+  window.frShow=()=>{
+    const n=parseInt(document.getElementById('fr-n').value)||5;
+    function buildTree(n,indent=0){
+      const pad='  '.repeat(indent);
+      if(n<=1) return `${pad}fib(${n}) = ${n}\n`;
+      const res=fib(n);
+      return `${pad}fib(${n}) = fib(${n-1}) + fib(${n-2}) = ${res}\n`+buildTree(n-1,indent+1)+buildTree(n-2,indent+1);
+    }
+    function fib(n){return n<=1?n:fib(n-1)+fib(n-2);}
+    document.getElementById('fr-tree').innerHTML=`<pre style="font-family:monospace;font-size:0.78rem;color:var(--accent2);text-align:left">${buildTree(n)}\nResult: fib(${n}) = ${fib(n)}</pre>`;
+  };
+};
+
+window.animFibIterative2 = window.animFibIterative;
+window.animFibCombined = window.animFibIterative;
+
+window.animHanoi = function(area){
+  area.innerHTML=`
+    <h3>// Tower of Hanoi</h3>
+    <div class="input-row">
+      <label>Disks:</label>
+      <input class="num-input" id="toh-n" value="3" type="number" min="1" max="4">
+      <button class="btn btn-primary" onclick="tohPlay()">▶ Animate</button>
+    </div>
+    <div class="hanoi-viz" id="toh-viz"></div>
+    <div class="step-log" id="toh-log"></div>
+    <div style="font-family:monospace;font-size:0.8rem;color:var(--muted);margin-top:8px">Total moves: <span id="toh-moves">-</span></div>
+  `;
+  const colors=['#ef4444','#f59e0b','#10b981','#7c3aed'];
+  let pegs={A:[],B:[],C:[]}, moves=[];
+
+  window.tohPlay=async()=>{
+    const n=parseInt(document.getElementById('toh-n').value)||3;
+    document.getElementById('toh-log').innerHTML='';
+    document.getElementById('toh-moves').textContent=Math.pow(2,n)-1;
+    pegs={A:[...Array(n).keys()].map(i=>n-i),B:[],C:[]};
+    moves=[];
+    function solve(n,s,a,d){if(n===1){moves.push([s,d]);return;}solve(n-1,s,d,a);moves.push([s,d]);solve(n-1,a,s,d);}
+    solve(n,'A','B','C');
+    renderPegs(n);
+    for(let m of moves){
+      const disk=pegs[m[0]].pop();
+      pegs[m[1]].push(disk);
+      renderPegs(n);
+      log('toh-log',`Move disk ${disk}: ${m[0]} → ${m[1]}`);
+      await sleep(600);
+    }
+    log('toh-log','✅ All disks moved to C!');
+  };
+  function renderPegs(n){
+    const viz=document.getElementById('toh-viz');
+    viz.innerHTML=['A','B','C'].map(p=>`
+      <div class="peg">
+        <div class="peg-disks">${pegs[p].map(d=>`<div class="disk" style="width:${20+d*20}px;background:${colors[d-1]}">${d}</div>`).join('')}</div>
+        <div class="peg-rod"></div>
+        <div class="peg-label">Peg ${p}</div>
+      </div>
+    `).join('');
+  }
+  renderPegs(3);
+};
+
+window.animBSTTraversal = function(area){
+  area.innerHTML=`
+    <h3>// BST Traversal Methods</h3>
+    <div style="margin:12px 0">
+      <div class="tree-level"><div class="tree-node" id="tt-25">25</div></div>
+      <div class="tree-level"><div class="tree-node" id="tt-10">10</div><div class="tree-node" id="tt-35">35</div></div>
+      <div class="tree-level"><div class="tree-node" id="tt-20">20</div><div class="tree-node" id="tt-24">24</div><div class="tree-node" id="tt-65">65</div><div class="tree-node" id="tt-45">45</div></div>
+    </div>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="ttRun('inorder')">Inorder (L-R-Root)</button>
+      <button class="btn btn-secondary" onclick="ttRun('preorder')">Preorder (Root-L-R)</button>
+      <button class="btn btn-green" onclick="ttRun('postorder')">Postorder (L-R-Root)</button>
+    </div>
+    <div class="step-log" id="tt-log"></div>
+    <div style="font-family:monospace;font-size:0.82rem;margin-top:8px">Result: <span id="tt-result" style="color:var(--accent2)"></span></div>
+  `;
+  const traversals={
+    inorder:[10,20,24,25,35,45,65],
+    preorder:[25,10,20,24,35,65,45],
+    postorder:[24,20,10,45,65,35,25]
+  };
+  window.ttRun=async(type)=>{
+    document.querySelectorAll('[id^="tt-"]').forEach(n=>n.classList.remove('visited','current'));
+    document.getElementById('tt-log').innerHTML='';
+    document.getElementById('tt-result').textContent='';
+    const order=traversals[type];
+    let res=[];
+    for(let n of order){
+      const el=document.getElementById('tt-'+n);
+      if(el){el.classList.add('current');await sleep(600);el.classList.remove('current');el.classList.add('visited');}
+      res.push(n);
+      document.getElementById('tt-result').textContent=res.join(' ');
+      await sleep(100);
+    }
+    log('tt-log',`${type.toUpperCase()}: ${res.join(' ')}`);
+  };
+};
+
+window.animBrackets = function(area){
+  area.innerHTML=`
+    <h3>// Bracket Checker</h3>
+    <div class="input-row">
+      <label>Expression:</label>
+      <input class="num-input" id="br-expr" value="{5}" style="width:120px" type="text">
+      <button class="btn btn-primary" onclick="brCheck()">▶ Check</button>
+    </div>
+    <div id="br-viz" style="margin:12px 0;display:flex;gap:6px;flex-wrap:wrap"></div>
+    <div id="br-stack-viz" style="margin:8px 0;font-family:monospace;font-size:0.82rem">Stack: <span id="br-stk" style="color:var(--accent2)">[]</span></div>
+    <div class="step-log" id="br-log"></div>
+  `;
+  window.brCheck=async()=>{
+    const expr=document.getElementById('br-expr').value||'{5}';
+    const s=[];let valid=true;
+    document.getElementById('br-log').innerHTML='';
+    document.getElementById('br-viz').innerHTML=expr.split('').map((c,i)=>`<div class="arr-box" id="br-c-${i}" style="min-width:32px">${c}</div>`).join('');
+    for(let i=0;i<expr.length;i++){
+      const c=expr[i];
+      const el=document.getElementById('br-c-'+i);
+      if(el) el.classList.add('compare');
+      await sleep(500);
+      const pairs={')':"(",']':"[","}":'{'};
+      if('([{'.includes(c)){s.push(c);log('br-log',`'${c}' → push to stack`);if(el)el.classList.add('highlight');}
+      else if(')]}'.includes(c)){
+        if(!s.length||s[s.length-1]!==pairs[c]){valid=false;log('br-log',`'${c}' → MISMATCH! Invalid`);if(el)el.style.borderColor='var(--red)';break;}
+        s.pop();log('br-log',`'${c}' matches '${pairs[c]}' → pop`);if(el)el.classList.add('sorted');
+      }
+      document.getElementById('br-stk').textContent='['+s.join(',')+']';
+      await sleep(300);
+    }
+    if(valid&&s.length===0) log('br-log','✅ Valid Expression! Stack is empty.');
+    else if(valid) log('br-log','❌ Invalid: unclosed brackets remain in stack');
+  };
+};
+
+window.animPriorityQueue = function(area){
+  let pq=[];
+  area.innerHTML=`
+    <h3>// Priority Queue (Max Priority)</h3>
+    <div class="input-row">
+      <label>Value:</label>
+      <input class="num-input" id="pq-val" value="12" type="number">
+      <button class="btn btn-primary" onclick="pqInsert()">Insert</button>
+      <button class="btn btn-secondary" onclick="pqDelete()">Delete Max</button>
+      <button class="btn btn-green" onclick="pqDemo()">▶ Run Demo</button>
+    </div>
+    <div id="pq-viz" class="queue-viz" style="margin:12px 0;flex-wrap:wrap"></div>
+    <div class="step-log" id="pq-log"></div>
+  `;
+  function render(maxIdx=-1){
+    document.getElementById('pq-viz').innerHTML=pq.map((n,i)=>`<div class="${i===maxIdx?'arr-box found':'queue-item'}">${n}</div>`).join('')||'<span style="color:var(--muted)">empty</span>';
+  }
+  window.pqInsert=()=>{const v=parseInt(document.getElementById('pq-val').value)||12;pq.push(v);render();log('pq-log',`Inserted ${v}`);};
+  window.pqDelete=()=>{
+    if(!pq.length){log('pq-log','Empty!');return;}
+    let mi=0;for(let i=1;i<pq.length;i++)if(pq[i]>pq[mi])mi=i;
+    render(mi);setTimeout(()=>{const v=pq.splice(mi,1)[0];render();log('pq-log',`Deleted max: ${v}`);},400);
+  };
+  window.pqDemo=async()=>{
+    pq=[];render();
+    for(let v of[12,1,14,7]){pq.push(v);render();log('pq-log',`Insert ${v}`);await sleep(500);}
+    log('pq-log','Now deleting in priority order:');
+    while(pq.length){
+      let mi=0;for(let i=1;i<pq.length;i++)if(pq[i]>pq[mi])mi=i;
+      render(mi);await sleep(600);
+      const v=pq.splice(mi,1)[0];render();log('pq-log',`Delete: ${v}`);await sleep(500);
+    }
+    log('pq-log','✅ All deleted in order: 14→12→7→1');
+  };
+};
+
+window.animHash = function(area){
+  let buckets=[[],[],[],[],[]];
+  area.innerHTML=`
+    <h3>// Hash Table (5 Buckets, key % 5)</h3>
+    <div class="input-row">
+      <label>Key:</label>
+      <input class="num-input" id="ht-key" value="10" type="number">
+      <button class="btn btn-primary" onclick="htInsert()">Insert</button>
+      <button class="btn btn-secondary" onclick="htSearch()">Search</button>
+      <button class="btn btn-green" onclick="htDemo()">▶ Demo</button>
+    </div>
+    <div id="ht-viz" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"></div>
+    <div class="step-log" id="ht-log"></div>
+  `;
+  function render(highlight=-1){
+    document.getElementById('ht-viz').innerHTML=buckets.map((b,i)=>`
+      <div style="min-width:80px">
+        <div style="font-size:0.7rem;color:var(--muted);font-family:monospace;margin-bottom:4px">Bucket ${i+1}</div>
+        <div style="background:${i===highlight?'rgba(124,58,237,0.2)':'var(--card)'};border:1px solid ${i===highlight?'var(--accent)':'var(--border)'};border-radius:6px;padding:8px;min-height:40px;display:flex;flex-direction:column;gap:4px">
+          ${b.map(k=>`<div style="font-family:monospace;font-size:0.8rem;color:var(--accent2)">${k}</div>`).join('')||'<span style="color:var(--muted);font-size:0.75rem">empty</span>'}
+        </div>
+      </div>
+    `).join('');
+  }
+  window.htInsert=()=>{const k=parseInt(document.getElementById('ht-key').value)||10;const b=k%5;buckets[b].push(k);render(b);log('ht-log',`${k} % 5 = ${b} → Bucket ${b+1}`);};
+  window.htSearch=()=>{const k=parseInt(document.getElementById('ht-key').value)||10;const b=k%5;render(b);log('ht-log',buckets[b].includes(k)?`✅ ${k} found in Bucket ${b+1}`:`❌ ${k} not in Bucket ${b+1}`);};
+  window.htDemo=async()=>{buckets=[[],[],[],[],[]];render();for(let k of[10,18,30,4,25]){window.htInsert.call(null,k);document.getElementById('ht-key').value=k;htInsert();await sleep(700);}};
+  render();
+};
+
+window.animStack7 = window.animStack;
+window.animStack8 = function(area){
+  area.innerHTML=`<div class="info-box">📌 This program measures execution time with <code>time.time()</code>.<br><br>
+  <b>Concept:</b> <code>start = time.time()</code> records the start timestamp.<br>
+  After all operations: <code>end - start</code> gives runtime in seconds.<br><br>
+  Stack operations (push/pop) each run in O(1) time, so runtime is extremely small (< 0.001s).</div>`;
+  window.animStack(area);
+};
+
+window.animIterator = function(area){
+  area.innerHTML=`
+    <h3>// Custom Iterator — Odd Numbers</h3>
+    <div class="input-row">
+      <label>FindOdd(end=</label>
+      <input class="num-input" id="it-n" value="10" type="number" min="1" max="20">
+      <label>)</label>
+      <button class="btn btn-primary" onclick="itRun()">▶ Iterate</button>
+    </div>
+    <div id="it-viz" class="array-viz" style="flex-wrap:wrap;margin:12px 0"></div>
+    <div class="step-log" id="it-log"></div>
+  `;
+  window.itRun=async()=>{
+    const n=parseInt(document.getElementById('it-n').value)||10;
+    document.getElementById('it-log').innerHTML='';
+    document.getElementById('it-viz').innerHTML='';
+    const results=[];
+    for(let i=1;i<=n;i++){
+      log('it-log',`__next__: current=${i}, ${i}%2=${i%2} → ${i%2!==0?'ODD ✅':'even, skip'}`);
+      if(i%2!==0){
+        results.push(i);
+        document.getElementById('it-viz').innerHTML=results.map(v=>`<div class="arr-box sorted">${v}</div>`).join('');
+        await sleep(300);
+      }
+    }
+    log('it-log',`StopIteration raised at current=${n+1}`);
+    log('it-log',`list(FindOdd(${n})) = [${results}]`);
+  };
+};
+
+window.animBinarySearch2 = window.animBinarySearch;
+window.animMergeSort = function(area){
+  area.innerHTML=`
+    <h3>// Merge Sort Visualization</h3>
+    <button class="btn btn-primary" onclick="msPlay()">▶ Animate</button>
+    <div id="ms-log" class="step-log" style="margin-top:12px"></div>
+    <div id="ms-steps" style="margin-top:12px;font-family:monospace;font-size:0.78rem;line-height:2"></div>
+  `;
+  window.msPlay=async()=>{
+    const arr=[45,89,78,97,25,20];
+    document.getElementById('ms-log').innerHTML='';
+    const steps=[
+      '[45,89,78,97,25,20] → split',
+      '[45,89,78] | [97,25,20] → split again',
+      '[45] [89,78] | [97] [25,20] → split',
+      '[45] [89] [78] | [97] [25] [20] → merge',
+      'merge [78,89] | merge [20,97] → merge',
+      'merge [45,78,89] | merge [20,25,97] → final merge',
+      '✅ [20,25,45,78,89,97]'
+    ];
+    const colors=['#7c3aed33','#f59e0b33','#10b98133','#06b6d433','#ef444433','#7c3aed55','#10b98155'];
+    const ms=document.getElementById('ms-steps');
+    ms.innerHTML='';
+    for(let i=0;i<steps.length;i++){
+      const div=document.createElement('div');
+      div.style.padding='6px 12px';div.style.borderRadius='4px';div.style.borderLeft='3px solid var(--accent)';
+      div.style.background=colors[i%colors.length];div.style.marginBottom='4px';
+      div.textContent=steps[i];ms.appendChild(div);
+      await sleep(600);
+    }
+  };
+};
+
+window.animQuickSort = function(area){
+  let arr=[40,70,90,30,10,50,20,80],original=[...arr];
+  area.innerHTML=`
+    <h3>// Quick Sort (pivot = last element)</h3>
+    <div class="anim-controls">
+      <button class="btn btn-primary" onclick="qsPlay()">▶ Sort</button>
+      <button class="btn btn-secondary" onclick="qsReset()">↺ Reset</button>
+    </div>
+    <div id="qs-viz" class="array-viz" style="flex-wrap:wrap;margin:12px 0"></div>
+    <div class="step-log" id="qs-log"></div>
+  `;
+  function render(pivotIdx=-1,iIdx=-1){
+    document.getElementById('qs-viz').innerHTML=arr.map((n,idx)=>{
+      let cls='arr-box';
+      if(idx===pivotIdx)cls+=' found';
+      else if(idx===iIdx)cls+=' compare';
+      return `<div class="${cls}" style="min-width:54px;font-size:0.72rem">${n}<span class="idx">${idx}</span></div>`;
+    }).join('');
+  }
+  window.qsReset=()=>{arr=[...original];render();document.getElementById('qs-log').innerHTML='';};
+  window.qsPlay=async()=>{
+    window.qsReset();
+    async function qsort(lo,hi){
+      if(lo>=hi)return;
+      const pivot=arr[hi];let i=lo-1;
+      render(hi,-1);
+      log('qs-log',`Partitioning [${lo}..${hi}], pivot=${pivot}`);
+      await sleep(400);
+      for(let j=lo;j<hi;j++){
+        render(hi,j);await sleep(250);
+        if(arr[j]<=pivot){i++;[arr[i],arr[j]]=[arr[j],arr[i]];render(hi,i);await sleep(250);}
+      }
+      [arr[i+1],arr[hi]]=[arr[hi],arr[i+1]];
+      render(-1,i+1);
+      log('qs-log',`Pivot ${pivot} placed at index ${i+1}`);
+      await sleep(400);
+      await qsort(lo,i);
+      await qsort(i+2,hi);
+    }
+    await qsort(0,arr.length-1);
+    render();log('qs-log','✅ Sorted: ['+arr+']');
+  };
+  render();
+};
+
+// ===================== HELPERS =====================
+function log(id, msg){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const d=document.createElement('div');
+  d.className='log-line new';
+  d.textContent='> '+msg;
+  el.appendChild(d);
+  el.scrollTop=el.scrollHeight;
+  setTimeout(()=>d.classList.remove('new'),1000);
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// ===================== INIT =====================
+buildSidebar();
+buildCards();
+switchProgram(1);
+</script>
+</body>
+</html>
