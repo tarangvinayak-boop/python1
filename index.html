@@ -915,7 +915,7 @@ r = binarysearch(x, k)
     explanation:`<b>Binary Search</b> — halves the search space each step.`,
     steps:["Start with sorted array [2,3,4,10,40]","Set low=0, high=4","Calculate mid=(0+4)//2 = 2, check a[2]=4","4 < 10 so move low = mid+1 = 3","New mid=(3+4)//2=3, a[3]=10 == 10 → Found!","Return index 3","If low > high at any point → return -1"],
     complexity:[{name:"Best",best:"O(1)",avg:"-",worst:"-"},{name:"Average",best:"-",avg:"O(log n)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(log n)"}],
-    animFn: "animBinarySearch"
+    complexityNote:"<b>Why O(log n)?</b> Each step HALVES the search space. For 1000 elements: at most log₂(1000) ≈ 10 comparisons! Linear search needs up to 1000.",
   },
   // 4
   {
@@ -1589,15 +1589,8 @@ n = int(input(<span class="st">"Enter the term: "</span>))
 arr = [<span class="nm">45</span>, <span class="nm">89</span>, <span class="nm">78</span>, <span class="nm">97</span>, <span class="nm">25</span>, <span class="nm">20</span>]
 sorted_list = mergeSort(arr)
 <span class="nb">print</span>(<span class="st">"Sorted List:"</span>, sorted_list)`,
-    explanation:`<b>Merge Sort</b> — Splits array in half recursively, then merges sorted halves.
-<ul>
-<li>Divide: split until single elements</li>
-<li>Conquer: merge pairs in sorted order</li>
-<li>merge() compares front elements of left & right lists</li>
-<li>extend() appends remaining elements</li>
-</ul>
-<b>[45,89,78,97,25,20] → [20,25,45,78,89,97]</b>`,
-    steps:["Split [45,89,78,97,25,20] into [45,89,78] and [97,25,20]","Split again → [45],[89,78] and [97],[25,20]","Split → [45],[89],[78] and [97],[25],[20]","Merge pairs: [78,89], [25,97], [20]","Merge: [45,78,89] and [20,25,97]","Final merge: [20,25,45,78,89,97]"],
+    explanation:`<b>Merge Sort — divide into halves, sort, then merge.</b>`,
+    steps:["Split [45,89,78,97,25,20] into halves","Keep splitting until single elements","Single elements are already sorted","merge() compares front of left and right lists","Always pick smaller element into result","extend() adds leftover elements","Final: [20,25,45,78,89,97]"],
     complexity:[{name:"Best/Avg/Worst",best:"O(n log n)",avg:"O(n log n)",worst:"O(n log n)"}],
     animFn: "animMergeSort"
   },
@@ -1605,6 +1598,43 @@ sorted_list = mergeSort(arr)
   {
     id:15, title:"Quick Sort", subtitle:"Pivot-based partitioning — O(n log n) average",
     tags:["sort","pivot","O(n log n)"], cat:"Sorting", catColor:"#ef4444",
+    realWorld:"Quick sort is like sorting a classroom by height: pick one student (pivot), put all shorter students to the left, taller to the right, then repeat for each group.",
+    simple:`<p><b>Quick Sort uses a PIVOT element to partition the array.</b></p>
+<ul>
+<li>Pick last element as <b>pivot</b></li>
+<li>Put all elements ≤ pivot on LEFT side</li>
+<li>Put all elements > pivot on RIGHT side</li>
+<li>Pivot is now in its FINAL correct position</li>
+<li>Recursively sort left and right parts</li>
+</ul>
+<p><b>partition()</b> does the heavy lifting — it rearranges and returns the pivot's final index.</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>partition(tempList, low, high):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span>pivot = tempList[high]; i = low - 1</span></div>
+<div class="algo-step"><span class="algo-num">1b:</span><span><span class="algo-keyword">FOR</span> j = low to high-1:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1c:</span><span><span class="algo-keyword">IF</span> tempList[j] &lt;= pivot: i++, swap tempList[i] and tempList[j]</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">1d:</span><span>Swap tempList[i+1] and tempList[high] <span class="algo-comment">// place pivot</span></span></div>
+<div class="algo-step"><span class="algo-num">1e:</span><span><span class="algo-keyword">RETURN</span> i+1 <span class="algo-comment">// pivot's final index</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>quicksort(tempList, low, high):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span><span class="algo-keyword">IF</span> low &lt; high:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2b:</span><span>pi = partition(tempList, low, high)</span></div>
+<div class="algo-step"><span class="algo-num">2c:</span><span>quicksort(tempList, low, pi-1) <span class="algo-comment">// sort left</span></span></div>
+<div class="algo-step"><span class="algo-num">2d:</span><span>quicksort(tempList, pi+1, high) <span class="algo-comment">// sort right</span></span></div>
+</div>
+</div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Quick Sort [10, 100, 200, 400, 700] (small example)</div>
+<div class="ex-row"><span class="ex-label">Pivot</span><span class="ex-val">700 (last element)</span></div>
+<div class="ex-row"><span class="ex-label">Partition</span><span class="ex-val">All others &lt;= 700, so they all go left → pivot 700 at last position</span></div>
+<div class="ex-row"><span class="ex-label">Recurse</span><span class="ex-val">Sort [10,100,200,400] with pivot 400... and so on</span></div>
+<div class="ex-result">Input: [490000, 700, 979900, 38000000, 10, 100, 200, 400]<br>Output: [10, 100, 200, 400, 700, 490000, 979900, 38000000]</div>
+</div>`,
+    examTip:"Pivot = tempList[high] (last element). After partition, pivot is at its FINAL position. Recurse on low to pi-1 and pi+1 to high (NOT including pivot index).",
     code:`<span class="kw">def</span> <span class="fn">partition</span>(tempList, low, high):
     i = low - <span class="nm">1</span>
     pivot = tempList[high]
@@ -1624,15 +1654,8 @@ sorted_list = mergeSort(arr)
 tempList = [<span class="nm">490000</span>, <span class="nm">700</span>, <span class="nm">979900</span>, <span class="nm">38000000</span>, <span class="nm">10</span>, <span class="nm">100</span>, <span class="nm">200</span>, <span class="nm">400</span>]
 quicksort(tempList, <span class="nm">0</span>, len(tempList)-<span class="nm">1</span>)
 <span class="nb">print</span>(tempList)`,
-    explanation:`<b>Quick Sort</b> — Pick a pivot, partition array around it, recurse.
-<ul>
-<li>pivot = last element (tempList[high])</li>
-<li>partition(): elements ≤ pivot go left, greater go right</li>
-<li>pivot goes to its final correct position</li>
-<li>Recurse on left part and right part</li>
-</ul>
-<b>Output:</b> [10, 100, 200, 400, 700, 490000, 979900, 38000000]`,
-    steps:["Pick pivot = last element","i starts at low-1","Loop j from low to high-1","If element ≤ pivot: i++, swap a[i] and a[j]","After loop: swap pivot to position i+1","Pivot is now in correct final position","Recurse on left and right subarrays"],
+    explanation:`<b>Quick Sort — partition around pivot, recurse.</b>`,
+    steps:["pivot = last element of current portion","i = low - 1 (tracks smaller elements boundary)","Loop j from low to high-1","If element <= pivot: i++, swap a[i] and a[j]","After loop: swap pivot to position i+1","Pivot is now in its FINAL position","Recursively sort left (low to pi-1) and right (pi+1 to high)"],
     complexity:[{name:"Best/Average",best:"O(n log n)",avg:"O(n log n)",worst:"-"},{name:"Worst",best:"-",avg:"-",worst:"O(n²)"}],
     animFn: "animQuickSort"
   },
@@ -1640,6 +1663,40 @@ quicksort(tempList, <span class="nm">0</span>, len(tempList)-<span class="nm">1<
   {
     id:16, title:"Linked List", subtitle:"Add at beginning, print, delete by value",
     tags:["linked list","Node","pointer"], cat:"Data Structures", catColor:"#7c3aed",
+    realWorld:"Like a treasure hunt where each clue (node) tells you where the next clue is. Each node has DATA and a pointer (ref) to the next node.",
+    simple:`<p><b>Linked List = chain of Nodes, where each Node has:</b></p>
+<ul>
+<li>📦 <b>data</b> — the actual value stored</li>
+<li>🔗 <b>ref</b> — pointer to the NEXT node (or None if last)</li>
+</ul>
+<p><b>add_begin(data)</b>: Create new node → new node's ref points to current head → new node becomes new head</p>
+<p><b>delete_by_value(x)</b>: Find the node BEFORE the one to delete → make it skip over the target node</p>
+<p>After add_begin(20), add_begin(50), add_begin(80): <b>80 → 50 → 20 → None</b></p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>Define class Node: data, ref=None</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Define class LinkedList: head=None</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>add_begin(data):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>new_node = Node(data)</span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span>new_node.ref = self.head <span class="algo-comment">// point to old head</span></span></div>
+<div class="algo-step"><span class="algo-num">3c:</span><span>self.head = new_node <span class="algo-comment">// new node is now head</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>delete_by_value(x):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">4a:</span><span><span class="algo-keyword">IF</span> head.data == x: self.head = self.head.ref; return</span></div>
+<div class="algo-step"><span class="algo-num">4b:</span><span>Traverse: find node n where n.ref.data == x</span></div>
+<div class="algo-step"><span class="algo-num">4c:</span><span>n.ref = n.ref.ref <span class="algo-comment">// skip the target node</span></span></div>
+</div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Build and Delete from Linked List</div>
+<div class="ex-row"><span class="ex-label">add(20)</span><span class="ex-val">head → [20|None]</span></div>
+<div class="ex-row"><span class="ex-label">add(50)</span><span class="ex-val">head → [50|→] → [20|None]</span></div>
+<div class="ex-row"><span class="ex-label">add(80)</span><span class="ex-val">head → [80|→] → [50|→] → [20|None]</span></div>
+<div class="ex-row"><span class="ex-label">Print</span><span class="ex-val">80 → 50 → 20 (Before Deleting)</span></div>
+<div class="ex-row"><span class="ex-label">delete(50)</span><span class="ex-val">Find 80 (whose ref is 50) → set 80.ref = 50.ref = 20</span></div>
+<div class="ex-row"><span class="ex-label">Result</span><span class="ex-val">head → [80|→] → [20|None]</span></div>
+<div class="ex-result">Output:<br>Before Deleting: 80, 50, 20<br>After Deleting: 80, 20</div>
+</div>`,
+    examTip:"To delete a node: do NOT delete directly. Instead find the node BEFORE it and set node.ref = node.ref.ref (skip over the target).",
     code:`<span class="kw">class</span> <span class="fn">Node</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self, data):
         self.data = data
@@ -1671,14 +1728,8 @@ L1.print_ll()
 L1.delete_by_value(<span class="nm">50</span>)
 <span class="nb">print</span>(<span class="st">"After Deleting:"</span>)
 L1.print_ll()`,
-    explanation:`<b>Linked List</b> — Chain of nodes where each node points to next.
-<ul>
-<li><b>Node</b>: has data and ref (pointer to next node)</li>
-<li><b>add_begin</b>: new node → points to current head → becomes new head</li>
-<li><b>delete_by_value</b>: find node before target, skip target by n.ref = n.ref.ref</li>
-<li>add_begin(20)→add_begin(50)→add_begin(80) creates: 80→50→20→None</li>
-</ul>`,
-    steps:["add_begin(20): 20→None","add_begin(50): 50→20→None","add_begin(80): 80→50→20→None","delete_by_value(50): find node before 50","Set 80.ref = 20 (skip 50)","Result: 80→20→None"],
+    explanation:`<b>Linked List — nodes connected via ref pointers.</b>`,
+    steps:["add_begin(20): head→[20|None]","add_begin(50): head→[50|→20|None]","add_begin(80): head→[80|→50|→20|None]","Print: traverse from head, print each node's data","delete_by_value(50): find node before 50 (which is 80)","Set 80.ref = 50.ref (skip 50)","Result: 80→20→None"],
     complexity:[{name:"add_begin",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"delete_by_value",best:"O(1)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animLinkedList"
   },
@@ -1686,6 +1737,36 @@ L1.print_ll()`,
   {
     id:17, title:"FindOdd Iterator", subtitle:"Custom iterator class to generate odd numbers",
     tags:["iterator","class","OOP"], cat:"OOP", catColor:"#06b6d4",
+    realWorld:"Python's for loop uses iterators behind the scenes. This program shows you HOW iterators work internally — the same mechanism used by range(), lists, etc.",
+    simple:`<p><b>Iterator = an object that generates values one at a time using __next__()</b></p>
+<p>Python uses two special methods:</p>
+<ul>
+<li><b>__iter__()</b> — Returns the iterator object (called once at start)</li>
+<li><b>__next__()</b> — Returns the next value (called each time)</li>
+<li><b>StopIteration</b> — Exception raised when there are no more values</li>
+</ul>
+<p>FindOdd(2) finds odd numbers from 1 to 2 → result: [1]</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>Class FindOdd: __init__(end) → sets __start=1, __end=end</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>__iter__(): return OddsIterator(self.__end)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Class OddsIterator: __init__(finish) → __current=0, __step=1, __end=finish</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>__next__():</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">4a:</span><span><span class="algo-keyword">IF</span> __current > __end: raise StopIteration</span></div>
+<div class="algo-step"><span class="algo-num">4b:</span><span>__current += __step</span></div>
+<div class="algo-step"><span class="algo-num">4c:</span><span><span class="algo-keyword">IF</span> (current - step + 1) % 2 != 0: x = current - step + 1</span></div>
+<div class="algo-step"><span class="algo-num">4d:</span><span><span class="algo-keyword">IF</span> x != None: return x</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>odds = FindOdd(2); print(list(odds))</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 FindOdd(10) — finds all odd numbers up to 10</div>
+<div class="ex-row"><span class="ex-label">__next__ 1</span><span class="ex-val">current=1, 1%2=1≠0 → <span class="ex-highlight">return 1</span></span></div>
+<div class="ex-row"><span class="ex-label">__next__ 2</span><span class="ex-val">current=2, 2%2=0 → skip (even)</span></div>
+<div class="ex-row"><span class="ex-label">__next__ 3</span><span class="ex-val">current=3, 3%2=1≠0 → <span class="ex-highlight">return 3</span></span></div>
+<div class="ex-row"><span class="ex-label">...</span><span class="ex-val">continues for 5, 7, 9</span></div>
+<div class="ex-row"><span class="ex-label">Stop</span><span class="ex-val">current > 10 → StopIteration</span></div>
+<div class="ex-result">list(FindOdd(10)) = [1, 3, 5, 7, 9]<br>list(FindOdd(2)) = [1]</div>
+</div>`,
+    examTip:"__iter__ returns the iterator object. __next__ returns next value or raises StopIteration. list() calls __next__ repeatedly until StopIteration.",
     code:`<span class="kw">class</span> <span class="fn">FindOdd</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self, end):
         self.__start = <span class="nm">1</span>
@@ -1713,14 +1794,8 @@ L1.print_ll()`,
 
 odds = FindOdd(<span class="nm">2</span>)
 <span class="nb">print</span>(list(odds))  <span class="cm"># [1]</span>`,
-    explanation:`<b>Custom Iterator</b> — Implements Python's iterator protocol.
-<ul>
-<li><b>__iter__</b>: returns the iterator object (OddsIterator)</li>
-<li><b>__next__</b>: returns next value or raises StopIteration</li>
-<li>OddsIterator checks if current number is odd using %2 != 0</li>
-<li>list(odds) calls __next__ repeatedly until StopIteration</li>
-</ul>`,
-    steps:["FindOdd(2) creates object with end=2","list() calls __iter__ → returns OddsIterator(2)","__next__ called: current=1, 1%2≠0 → return 1","__next__ called: current=2, 2%2=0 → skip","__next__ called: current=3 > end=2 → StopIteration","list = [1]"],
+    explanation:`<b>Custom Iterator using __iter__ and __next__ methods.</b>`,
+    steps:["FindOdd(2): creates object with __end=2","list() calls __iter__ → returns OddsIterator(2)","__next__: current=1, (1-1+1)=1, 1%2≠0 → return 1","__next__: current=2, (2-1+1)=2, 2%2=0 → skip (even)","__next__: current=3 > end=2 → raise StopIteration","list collection complete: [1]"],
     complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animIterator"
   },
@@ -1728,6 +1803,30 @@ odds = FindOdd(<span class="nm">2</span>)
   {
     id:18, title:"Binary Search (IDLE version)", subtitle:"Same binary search in IDLE format",
     tags:["search","binary","IDLE"], cat:"Searching", catColor:"#f59e0b",
+    realWorld:"Same concept as Program 3 — binary search on sorted array. IDLE version run through Python shell.",
+    simple:`<p>This is the same Binary Search algorithm (Program 3) but used in Python's IDLE environment with a different sorted array.</p>
+<p><b>Array: [26, 36, 46, 56, 66, 76, 86, 96]</b> — all multiples of 10 starting from 26</p>
+<p>Same rules apply: sorted array, find mid, compare, go left or right.</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span><span class="algo-keyword">START</span></span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Set low=0, high=len(a)-1</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">WHILE</span> low &lt;= high:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>mid = (low + high) // 2</span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">IF</span> a[mid] == key → return mid (found)</span></div>
+<div class="algo-step"><span class="algo-num">3c:</span><span><span class="algo-keyword">ELIF</span> a[mid] &lt; key → low = mid + 1</span></div>
+<div class="algo-step"><span class="algo-num">3d:</span><span><span class="algo-keyword">ELSE</span> → high = mid - 1</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span><span class="algo-keyword">RETURN</span> -1 if not found</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span><span class="algo-keyword">STOP</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Search for 26 in [26,36,46,56,66,76,86,96]</div>
+<div class="ex-row"><span class="ex-label">Array</span><span class="ex-val">8 elements, indices 0-7</span></div>
+<div class="ex-row"><span class="ex-label">Pass 1</span><span class="ex-val">low=0, high=7, mid=3 → a[3]=56 > 26 → high=2</span></div>
+<div class="ex-row"><span class="ex-label">Pass 2</span><span class="ex-val">low=0, high=2, mid=1 → a[1]=36 > 26 → high=0</span></div>
+<div class="ex-row"><span class="ex-label">Pass 3</span><span class="ex-val">low=0, high=0, mid=0 → a[0]=26 == 26 → <span class="ex-highlight">FOUND at index 0!</span></span></div>
+<div class="ex-result">Output: Search successful key found at location: 1 (i.e., mid+1)</div>
+</div>`,
+    examTip:"For 8 elements: at most log₂(8)=3 comparisons needed. Much better than linear search's 8 comparisons in worst case.",
     code:`<span class="kw">def</span> <span class="fn">binarysearch</span>(a, key):
     low = <span class="nm">0</span>
     high = len(a) - <span class="nm">1</span>
@@ -1744,15 +1843,8 @@ a = [<span class="nm">26</span>, <span class="nm">36</span>, <span class="nm">46
 <span class="nb">print</span>(<span class="st">"the array elements are:"</span>, a)
 k = int(input(<span class="st">"enter the key element to search:"</span>))
 r = binarysearch(a, k)`,
-    explanation:`<b>Another Binary Search implementation (page 23 of PDF).</b>
-Same algorithm as Program 3. Key concept review:
-<ul>
-<li>Array must be sorted for binary search to work</li>
-<li>Each step halves the search space</li>
-<li>For 8 elements: max 3 comparisons needed (log₂8 = 3)</li>
-<li>Much faster than linear search for large arrays</li>
-</ul>`,
-    steps:["Sorted array: [26,36,46,56,66,76,86,96]","low=0, high=7","mid=3, check a[3]=56","Adjust low or high based on comparison","Repeat until found or low>high","Print location as mid+1"],
+    explanation:`<b>Same Binary Search, different array [26,36,46,56,66,76,86,96].</b>`,
+    steps:["Sorted array has 8 elements (indices 0-7)","low=0, high=7, mid=3 → a[3]=56","Adjust low/high based on comparison","Repeat with new mid each time","Max 3 comparisons for 8 elements (log₂8=3)","Found: print mid+1 as location"],
     complexity:[{name:"Time",best:"O(1)",avg:"O(log n)",worst:"O(log n)"}],
     animFn: "animBinarySearch2"
   },
@@ -1760,6 +1852,37 @@ Same algorithm as Program 3. Key concept review:
   {
     id:19, title:"Tower of Hanoi", subtitle:"Classic recursion — move n disks from A to C",
     tags:["recursion","hanoi","classic"], cat:"Recursion/Fib", catColor:"#10b981",
+    realWorld:"A classic puzzle with 3 pegs and disks. Rules: move all disks from peg A to peg C, only one disk at a time, never place larger disk on smaller disk.",
+    simple:`<p><b>Tower of Hanoi Rule: move n disks from Source (A) to Destination (C) using Auxiliary (B).</b></p>
+<p><b>The trick (recursive idea):</b></p>
+<ol>
+<li>Move top n-1 disks from A to B (using C as helper)</li>
+<li>Move the largest disk (disk n) directly from A to C</li>
+<li>Move the n-1 disks from B to C (using A as helper)</li>
+</ol>
+<p>For n=1: just move it directly — this is the base case!</p>
+<p>Total moves needed = <b>2ⁿ - 1</b> (for n=3 → 7 moves)</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>towerofhanoi(n, source, auxiliary, destination):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span><span class="algo-keyword">IF</span> n == 1:</span></div>
+<div class="algo-indent"><div class="algo-step"><span class="algo-num">1b:</span><span>Print "Move disk 1 from source to destination"; return</span></div></div>
+<div class="algo-step"><span class="algo-num">1c:</span><span>towerofhanoi(n-1, source, destination, auxiliary) <span class="algo-comment">// move n-1 to aux</span></span></div>
+<div class="algo-step"><span class="algo-num">1d:</span><span>Print "Move disk n from source to destination"</span></div>
+<div class="algo-step"><span class="algo-num">1e:</span><span>towerofhanoi(n-1, auxiliary, source, destination) <span class="algo-comment">// move n-1 to dest</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Call towerofhanoi(n, 'A', 'B', 'C')</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Tower of Hanoi for n=3 (7 moves)</div>
+<div class="ex-row"><span class="ex-label">Move 1</span><span class="ex-val">disk 1: A → C</span></div>
+<div class="ex-row"><span class="ex-label">Move 2</span><span class="ex-val">disk 2: A → B</span></div>
+<div class="ex-row"><span class="ex-label">Move 3</span><span class="ex-val">disk 1: C → B</span></div>
+<div class="ex-row"><span class="ex-label">Move 4</span><span class="ex-val">disk 3: A → C <span class="ex-arrow">← biggest disk goes to destination!</span></span></div>
+<div class="ex-row"><span class="ex-label">Move 5</span><span class="ex-val">disk 1: B → A</span></div>
+<div class="ex-row"><span class="ex-label">Move 6</span><span class="ex-val">disk 2: B → C</span></div>
+<div class="ex-row"><span class="ex-label">Move 7</span><span class="ex-val">disk 1: A → C</span></div>
+<div class="ex-result">Total moves = 2³-1 = 7<br>n=1 → 1 move, n=2 → 3 moves, n=3 → 7 moves, n=4 → 15 moves</div>
+</div>`,
+    examTip:"Function signature: towerofhanoi(n, source, auxiliary, destination). For 3 disks: 7 moves. Formula: 2ⁿ-1. Arguments switch positions in recursive calls!",
     code:`<span class="kw">def</span> <span class="fn">towerofhanoi</span>(n, source, auxiliary, destination):
     <span class="kw">if</span> n == <span class="nm">1</span>:
         <span class="nb">print</span>(<span class="st">"Move disk 1 from"</span>, source, <span class="st">"to"</span>, destination)
@@ -1771,14 +1894,8 @@ Same algorithm as Program 3. Key concept review:
 <span class="cm"># Main Program</span>
 n = int(input(<span class="st">"Enter the number of disks: "</span>))
 towerofhanoi(n, <span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>)`,
-    explanation:`<b>Tower of Hanoi</b> — Move n disks from source A to destination C using auxiliary B.
-<ul>
-<li>Rule: Never place larger disk on smaller disk</li>
-<li>Base: n=1 → move directly from source to destination</li>
-<li>Recursive: move top n-1 disks to auxiliary, move disk n to destination, move n-1 from auxiliary to destination</li>
-<li>Total moves for n disks = 2ⁿ - 1</li>
-</ul>`,
-    steps:["towerofhanoi(3, A, B, C)","Move top 2 disks A→C using B as aux","Move disk 3: A→C","Move 2 disks from B→C using A as aux","For n=3: 7 total moves","Pattern: 2ⁿ-1 moves always"],
+    explanation:`<b>Tower of Hanoi — classic recursion with 3 pegs.</b>`,
+    steps:["Base case: n==1 → print 'Move disk 1 from source to destination'","Recursive: towerofhanoi(n-1, source, DESTINATION, auxiliary) — move n-1 to aux","Print: Move disk n from source to destination","Recursive: towerofhanoi(n-1, AUXILIARY, source, destination) — move n-1 to dest","For n=3: produces 7 moves (2³-1=7)","Note: arguments switch positions in recursive calls!"],
     complexity:[{name:"Time",best:"O(2ⁿ)",avg:"O(2ⁿ)",worst:"O(2ⁿ)"},{name:"Moves",best:"2ⁿ-1",avg:"2ⁿ-1",worst:"2ⁿ-1"}],
     animFn: "animHanoi"
   },
@@ -1786,6 +1903,44 @@ towerofhanoi(n, <span class="st">'A'</span>, <span class="st">'B'</span>, <span 
   {
     id:20, title:"BST Inorder/Preorder/Postorder", subtitle:"Three tree traversal methods",
     tags:["BST","traversal","recursion"], cat:"Tree", catColor:"#f59e0b",
+    realWorld:"Tree traversals are like different ways to read a book: Inorder = left-to-right reading (gives sorted output), Preorder = read title first, Postorder = read content then title.",
+    simple:`<p><b>3 ways to visit all nodes in a BST — remember the ROOT position:</b></p>
+<ul>
+<li>🔵 <b>Inorder (L → Root → R)</b>: Visit left subtree, THEN root, THEN right → gives SORTED output for BST ✅</li>
+<li>🟡 <b>Preorder (Root → L → R)</b>: Visit root FIRST, then left, then right → used to copy/clone a tree</li>
+<li>🔴 <b>Postorder (L → R → Root)</b>: Visit root LAST → used to delete a tree</li>
+</ul>
+<p><b>Memory trick:</b> In-Pre-Post = position of Root (In the middle, Before/Pre the children, After/Post the children)</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">inorder(node):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">→</span><span><span class="algo-keyword">IF</span> node: inorder(node.left) → print(node.data) → inorder(node.right)</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">preorder(node):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">→</span><span><span class="algo-keyword">IF</span> node: print(node.data) → preorder(node.left) → preorder(node.right)</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">postorder(node):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">→</span><span><span class="algo-keyword">IF</span> node: postorder(node.left) → postorder(node.right) → print(node.data)</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Insert values [25,10,35,20,65,45,24] into BST, then call all 3 traversals.</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 BST with [25,10,35,20,65,45,24] — Tree Structure:</div>
+<div style="font-family:monospace;font-size:0.82rem;color:#67e8f9;padding:8px;line-height:1.8">
+&nbsp;&nbsp;&nbsp;&nbsp;25<br>
+&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;\<br>
+&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;35<br>
+&nbsp;&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<br>
+&nbsp;&nbsp;20&nbsp;&nbsp;&nbsp;&nbsp;65<br>
+&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/<br>
+&nbsp;24&nbsp;&nbsp;45
+</div>
+<div class="ex-row"><span class="ex-label">Inorder</span><span class="ex-val">L→Root→R: <span class="ex-highlight">10 20 24 25 35 45 65</span> (sorted!)</span></div>
+<div class="ex-row"><span class="ex-label">Preorder</span><span class="ex-val">Root→L→R: <span class="ex-highlight">25 10 20 24 35 65 45</span></span></div>
+<div class="ex-row"><span class="ex-label">Postorder</span><span class="ex-val">L→R→Root: <span class="ex-highlight">24 20 10 45 65 35 25</span></span></div>
+<div class="ex-result">Inorder always gives sorted output for a BST — very useful fact!</div>
+</div>`,
+    examTip:"Inorder = sorted output (most useful). Remember LNR (Left-Node-Right) for inorder, NLR for preorder, LRN for postorder.",
     code:`<span class="kw">def</span> <span class="fn">inorder</span>(self, node):
     <span class="kw">if</span> node:
         self.inorder(node.left)   <span class="cm"># Left</span>
@@ -1808,14 +1963,8 @@ values = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="n
 <span class="cm"># Inorder: 10 20 24 25 35 45 65</span>
 <span class="cm"># Preorder: 25 10 20 24 35 65 45</span>
 <span class="cm"># Postorder: 24 20 10 45 65 35 25</span>`,
-    explanation:`<b>Three ways to traverse a Binary Search Tree:</b>
-<ul>
-<li><b>Inorder (L-Root-R)</b>: gives sorted output for BST ✓</li>
-<li><b>Preorder (Root-L-R)</b>: root first, used to copy tree</li>
-<li><b>Postorder (L-R-Root)</b>: root last, used to delete tree</li>
-</ul>
-<b>Memory trick:</b> In-Pre-Post refers to position of Root relative to children.`,
-    steps:["Build BST with [25,10,35,20,65,45,24]","25 is root","10 → left of 25; 35 → right of 25","Inorder visits: left subtree → root → right subtree","Inorder result: 10 20 24 25 35 45 65 (sorted!)","Preorder: 25 10 20 24 35 65 45","Postorder: 24 20 10 45 65 35 25"],
+    explanation:`<b>3 BST traversals — position of root print determines the type.</b>`,
+    steps:["Build BST with [25,10,35,20,65,45,24]","Inorder (L-Root-R): print BETWEEN left and right calls","Preorder (Root-L-R): print BEFORE recursive calls","Postorder (L-R-Root): print AFTER both recursive calls","All three use if node: check before proceeding","Inorder gives sorted: 10 20 24 25 35 45 65","Preorder: 25 10 20 24 35 65 45 | Postorder: 24 20 10 45 65 35 25"],
     complexity:[{name:"All traversals",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animBSTTraversal"
   },
@@ -1823,6 +1972,43 @@ values = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="n
   {
     id:21, title:"Stack — Bracket Checker", subtitle:"Check balanced brackets using stack",
     tags:["stack","brackets","application"], cat:"Stack", catColor:"#7c3aed",
+    realWorld:"Used in every code editor and compiler! When you open a bracket, it must be closed in the right order. Python itself uses this to check your code syntax.",
+    simple:`<p><b>Check if brackets in an expression are properly matched and balanced.</b></p>
+<p>Rules: every opening bracket must have a matching closing bracket in correct order.</p>
+<ul>
+<li>Opening brackets ( [ { → <b>PUSH</b> to stack</li>
+<li>Closing brackets ) ] } → <b>POP</b> from stack and check if it matches</li>
+<li>) must match (, ] must match [, } must match {</li>
+<li>At the end: stack must be <b>EMPTY</b> (all brackets matched)</li>
+</ul>
+<p>Valid: {5}, (a+b), {[()]} | Invalid: {6], (a+b, )a(</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>Create Stack s</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span><span class="algo-keyword">FOR</span> each token in expression:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span><span class="algo-keyword">IF</span> token in "([{" → s.push(token)</span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span><span class="algo-keyword">ELIF</span> token in ")]}":</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2c:</span><span><span class="algo-keyword">IF</span> s.is_empty() → return False <span class="algo-comment">// no matching open bracket</span></span></div>
+<div class="algo-step"><span class="algo-num">2d:</span><span>left = s.pop()</span></div>
+<div class="algo-step"><span class="algo-num">2e:</span><span><span class="algo-keyword">IF</span> mismatched pair → return False</span></div>
+</div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span><span class="algo-keyword">RETURN</span> s.is_empty() <span class="algo-comment">// True=Valid if stack empty</span></span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Check "{5}" — Valid</div>
+<div class="ex-row"><span class="ex-label">Token '{'</span><span class="ex-val">Opening → push '{' → stack=[{]</span></div>
+<div class="ex-row"><span class="ex-label">Token '5'</span><span class="ex-val">Not a bracket → skip</span></div>
+<div class="ex-row"><span class="ex-label">Token '}'</span><span class="ex-val">Closing → pop '{', check: '}' matches '{' ✅ → stack=[]</span></div>
+<div class="ex-row"><span class="ex-label">End</span><span class="ex-val">Stack is empty → <span class="ex-highlight">Valid!</span></span></div>
+<div class="ex-result">Output: The Given Expression is Valid</div>
+</div>
+<div class="example-block">
+<div class="ex-title">🧪 Check "{6]" — Invalid</div>
+<div class="ex-row"><span class="ex-label">Token '{'</span><span class="ex-val">push '{' → stack=[{]</span></div>
+<div class="ex-row"><span class="ex-label">Token ']'</span><span class="ex-val">pop '{', check: ']' should match '[' but got '{' → <span class="ex-highlight">MISMATCH!</span></span></div>
+<div class="ex-result">Output: The Given Expression is Invalid</div>
+</div>`,
+    examTip:"After scanning all tokens: return s.is_empty() — True means valid (all brackets matched). If stack is NOT empty at end, some brackets were never closed.",
     code:`<span class="kw">class</span> <span class="fn">Stack</span>:
     <span class="kw">def</span> <span class="fn">pop</span>(self):
         <span class="kw">if</span> len(self.items) == <span class="nm">0</span>: <span class="kw">return</span> <span class="kw">None</span>
@@ -1849,15 +2035,8 @@ expr = input(<span class="st">"Enter the Expression: "</span>)
     <span class="nb">print</span>(<span class="st">"The Given Expression is Valid"</span>)
 <span class="kw">else</span>:
     <span class="nb">print</span>(<span class="st">"The Given Expression is Invalid"</span>)`,
-    explanation:`<b>Bracket Checker using Stack</b> — classic stack application.
-<ul>
-<li>Push opening brackets: ( [ {</li>
-<li>For closing bracket: pop from stack and check matching</li>
-<li>) must match (, ] must match [, } must match {</li>
-<li>Valid if stack is empty at end</li>
-</ul>
-<b>"{5}" → Valid ✓ | "{6]" → Invalid ✗</b>`,
-    steps:["Scan expression left to right","See '(', '[', or '{': push to stack","See ')', ']', or '}': pop and check match","If stack empty when closing bracket found: Invalid","If mismatched pair found: Invalid","After full scan: Valid only if stack is empty"],
+    explanation:`<b>Bracket Checker — classic Stack application.</b>`,
+    steps:["Create empty stack","Loop through each character in expression","If '(' or '[' or '{': push onto stack","If ')' or ']' or '}': pop and check match","If stack empty when closing found → Invalid","If popped bracket doesn't match → Invalid","After full scan: return s.is_empty() (True=Valid)"],
     complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animBrackets"
   },
@@ -1865,6 +2044,36 @@ expr = input(<span class="st">"Enter the Expression: "</span>)
   {
     id:22, title:"Priority Queue", subtitle:"Max-priority dequeue — highest value removed first",
     tags:["queue","priority","class"], cat:"Queue", catColor:"#06b6d4",
+    realWorld:"Like a hospital emergency room — patients are not seen in order of arrival, but by severity (priority). Most critical patient is treated first.",
+    simple:`<p><b>Priority Queue: unlike normal Queue (FIFO), here the element with HIGHEST VALUE (highest priority) is removed first.</b></p>
+<ul>
+<li><b>insert(data)</b>: just append — O(1), order doesn't matter at insert time</li>
+<li><b>delete()</b>: scan entire queue, find the MAXIMUM value, remove and return it</li>
+<li><b>__str__</b>: converts queue to string for printing</li>
+</ul>
+<p>Insert [12, 1, 14, 7] → delete order: 14 → 12 → 7 → 1 (always highest first)</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>Define class PriorityQueue: self.queue = []</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>insert(data): self.queue.append(data)</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>delete():</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>max_val = 0 <span class="algo-comment">// index of max element</span></span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">FOR</span> i in range(len(queue)):</span></div>
+<div class="algo-indent"><div class="algo-step"><span class="algo-num">3c:</span><span><span class="algo-keyword">IF</span> queue[i] > queue[max_val]: max_val = i</span></div></div>
+<div class="algo-step"><span class="algo-num">3d:</span><span>item = queue[max_val]</span></div>
+<div class="algo-step"><span class="algo-num">3e:</span><span>del queue[max_val] <span class="algo-comment">// remove max element</span></span></div>
+<div class="algo-step"><span class="algo-num">3f:</span><span><span class="algo-keyword">RETURN</span> item</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span><span class="algo-keyword">WHILE</span> not myQueue.isEmpty(): print(myQueue.delete())</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Priority Queue with [12, 1, 14, 7]</div>
+<div class="ex-row"><span class="ex-label">Insert</span><span class="ex-val">queue = [12, 1, 14, 7]</span></div>
+<div class="ex-row"><span class="ex-label">delete()</span><span class="ex-val">Scan: max is <span class="ex-highlight">14</span> at index 2 → remove → queue=[12,1,7]</span></div>
+<div class="ex-row"><span class="ex-label">delete()</span><span class="ex-val">Scan: max is <span class="ex-highlight">12</span> at index 0 → remove → queue=[1,7]</span></div>
+<div class="ex-row"><span class="ex-label">delete()</span><span class="ex-val">Scan: max is <span class="ex-highlight">7</span> at index 1 → remove → queue=[1]</span></div>
+<div class="ex-row"><span class="ex-label">delete()</span><span class="ex-val">Only <span class="ex-highlight">1</span> left → remove → queue=[]</span></div>
+<div class="ex-result">Output: 14, 12, 7, 1 (highest priority first)</div>
+</div>`,
+    examTip:"delete() finds max by scanning whole queue (O(n)). Uses 'del queue[max_val]' to remove the item. The __name__=='__main__' guard means the code only runs when the file is executed directly.",
     code:`<span class="kw">class</span> <span class="fn">PriorityQueue</span>(object):
     <span class="kw">def</span> <span class="fn">__init__</span>(self):
         self.queue = []
@@ -1891,14 +2100,8 @@ expr = input(<span class="st">"Enter the Expression: "</span>)
     <span class="nb">print</span>(myQueue)
     <span class="kw">while not</span> myQueue.isEmpty():
         <span class="nb">print</span>(myQueue.delete())  <span class="cm"># 14, 12, 7, 1</span>`,
-    explanation:`<b>Priority Queue</b> — removes the element with highest priority (max value) first.
-<ul>
-<li>insert(): just append — O(1)</li>
-<li>delete(): scan for max, remove and return it — O(n)</li>
-<li>While loop removes in order: 14 → 12 → 7 → 1</li>
-<li>Different from normal queue (FIFO) — priority matters!</li>
-</ul>`,
-    steps:["Insert 12, 1, 14, 7 → queue=[12,1,14,7]","delete(): scan → max is 14 at index 2","Remove 14, return 14 → queue=[12,1,7]","delete(): scan → max is 12 at index 0","Remove 12, return 12 → queue=[1,7]","Continue: 7 → 1 (highest always first)"],
+    explanation:`<b>Priority Queue — highest value element always removed first.</b>`,
+    steps:["insert(): simply append data — O(1)","delete(): scan for maximum value index","max_val starts at 0, update if queue[i] > queue[max_val]","item = queue[max_val] stores the max","del queue[max_val] removes it","Return item (the max value)","While loop: 14→12→7→1 (descending order)"],
     complexity:[{name:"insert",best:"O(1)",avg:"O(1)",worst:"O(1)"},{name:"delete",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animPriorityQueue"
   },
@@ -1906,6 +2109,43 @@ expr = input(<span class="st">"Enter the Expression: "</span>)
   {
     id:23, title:"BST Breadth First Search (BFS)", subtitle:"Level-order traversal using Queue",
     tags:["BST","BFS","queue","tree"], cat:"Tree", catColor:"#f59e0b",
+    realWorld:"BFS is like reading a family tree level by level: grandparents first, then all parents, then all children. Used in GPS navigation (shortest path), social network connections.",
+    simple:`<p><b>BFS visits nodes LEVEL BY LEVEL (top to bottom) using a Queue.</b></p>
+<ul>
+<li>Level 0: root (25)</li>
+<li>Level 1: root's children (10, 35)</li>
+<li>Level 2: grandchildren (5, 20, 30, 40)</li>
+</ul>
+<p><b>How it works with Queue:</b></p>
+<ol>
+<li>Enqueue root</li>
+<li>While queue not empty: dequeue node, print it</li>
+<li>Enqueue LEFT child (if exists)</li>
+<li>Enqueue RIGHT child (if exists)</li>
+</ol>
+<p><b>Key: BFS uses QUEUE (FIFO) — DFS uses STACK (LIFO)</b></p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>BFS(root):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span>q = Queue(); q.enqueue(root)</span></div>
+<div class="algo-step"><span class="algo-num">1b:</span><span><span class="algo-keyword">WHILE</span> not q.isEmpty():</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1c:</span><span>node = q.dequeue(); print(node.data)</span></div>
+<div class="algo-step"><span class="algo-num">1d:</span><span><span class="algo-keyword">IF</span> node.left: q.enqueue(node.left)</span></div>
+<div class="algo-step"><span class="algo-num">1e:</span><span><span class="algo-keyword">IF</span> node.right: q.enqueue(node.right)</span></div>
+</div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>Queue class: enqueue=append, dequeue=pop(0), isEmpty=len==0</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 BFS on BST [25,10,35,20,5,30,40]</div>
+<div class="ex-row"><span class="ex-label">Start</span><span class="ex-val">Queue=[25]</span></div>
+<div class="ex-row"><span class="ex-label">Dequeue 25</span><span class="ex-val">Print 25, enqueue 10,35 → Queue=[10,35]</span></div>
+<div class="ex-row"><span class="ex-label">Dequeue 10</span><span class="ex-val">Print 10, enqueue 5,20 → Queue=[35,5,20]</span></div>
+<div class="ex-row"><span class="ex-label">Dequeue 35</span><span class="ex-val">Print 35, enqueue 30,40 → Queue=[5,20,30,40]</span></div>
+<div class="ex-row"><span class="ex-label">Dequeue 5</span><span class="ex-val">Print 5, no children</span></div>
+<div class="ex-row"><span class="ex-label">...</span><span class="ex-val">20, 30, 40 follow</span></div>
+<div class="ex-result">BFS Output: 25 10 35 5 20 30 40 (level by level!)</div>
+</div>`,
+    examTip:"BFS = Queue (FIFO). DFS = Stack (LIFO). BFS output is level-order. Enqueue LEFT before RIGHT so left side of each level appears first.",
     code:`<span class="kw">class</span> <span class="fn">Queue</span>:
     <span class="kw">def</span> <span class="fn">enqueue</span>(self, value): self.items.append(value)
     <span class="kw">def</span> <span class="fn">dequeue</span>(self):
@@ -1925,15 +2165,8 @@ expr = input(<span class="st">"Enter the Expression: "</span>)
 
 ls = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="nm">35</span>, <span class="nm">20</span>, <span class="nm">5</span>, <span class="nm">30</span>, <span class="nm">40</span>]
 <span class="cm"># BFS Output: 25 10 35 5 20 30 40</span>`,
-    explanation:`<b>BFS (Breadth First Search)</b> uses a Queue to visit level by level.
-<ul>
-<li>Level 0: 25 (root)</li>
-<li>Level 1: 10, 35</li>
-<li>Level 2: 5, 20, 30, 40</li>
-<li>Enqueue root, then repeatedly: dequeue node, print it, enqueue its children</li>
-</ul>
-<b>Key difference from DFS:</b> BFS uses Queue; DFS uses Stack.`,
-    steps:["Enqueue root (25)","Dequeue 25, print 25, enqueue 10 and 35","Dequeue 10, print 10, enqueue 5 and 20","Dequeue 35, print 35, enqueue 30 and 40","Dequeue 5, print 5 (no children)","Continue level by level...","Output: 25 10 35 5 20 30 40"],
+    explanation:`<b>BFS uses Queue for level-order traversal.</b>`,
+    steps:["Enqueue root (25) into Queue","Dequeue 25, print it, enqueue children: 10 and 35","Dequeue 10, print it, enqueue 5 and 20","Dequeue 35, print it, enqueue 30 and 40","Continue until queue is empty","Output: 25 10 35 5 20 30 40 (level by level)","Key: LEFT child enqueued before RIGHT child"],
     complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animBFS"
   },
@@ -1941,6 +2174,39 @@ ls = [<span class="nm">25</span>, <span class="nm">10</span>, <span class="nm">3
   {
     id:24, title:"Hash Table", subtitle:"Chaining with 5 buckets — insert, search, display",
     tags:["hash","chaining","dict"], cat:"Data Structures", catColor:"#7c3aed",
+    realWorld:"Like organizing books in a library into 5 shelves based on their ID number. Book ID % 5 tells you which shelf. Makes finding books very fast!",
+    simple:`<p><b>Hash Table stores data in BUCKETS using a HASH FUNCTION.</b></p>
+<ul>
+<li>Hash function: <b>bucket = key % 5</b> (remainder when divided by 5)</li>
+<li>5 buckets: index 0,1,2,3,4 (shown as Bucket 1-5)</li>
+<li>Multiple keys can go to same bucket — this is called <b>COLLISION</b></li>
+<li>Collision handling here: <b>Chaining</b> (store as list in same bucket)</li>
+</ul>
+<p><b>Insert:</b> find bucket using key%5, append key there<br>
+<b>Search:</b> compute same bucket, check if key is in that bucket list</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>Define class Hash: self.buckets = 5 empty lists</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>insert(key):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span>bIndex = key % 5</span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span>self.buckets[bIndex].append(key)</span></div>
+<div class="algo-step"><span class="algo-num">2c:</span><span>Print key, "Inserted in Bucket No.", bIndex+1</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>search(key):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">3a:</span><span>bIndex = key % 5</span></div>
+<div class="algo-step"><span class="algo-num">3b:</span><span><span class="algo-keyword">IF</span> key in buckets[bIndex] → print "present in bucket No. bIndex+1"</span></div>
+<div class="algo-step"><span class="algo-num">3c:</span><span><span class="algo-keyword">ELSE</span> → print "not present"</span></div>
+</div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Insert keys [10, 18, 30, 4, 25]</div>
+<div class="ex-row"><span class="ex-label">10 % 5</span><span class="ex-val">= 0 → <span class="ex-highlight">Bucket 1</span> (index 0)</span></div>
+<div class="ex-row"><span class="ex-label">18 % 5</span><span class="ex-val">= 3 → <span class="ex-highlight">Bucket 4</span> (index 3)</span></div>
+<div class="ex-row"><span class="ex-label">30 % 5</span><span class="ex-val">= 0 → <span class="ex-highlight">Bucket 1</span> again! (collision with 10)</span></div>
+<div class="ex-row"><span class="ex-label">4 % 5</span><span class="ex-val">= 4 → <span class="ex-highlight">Bucket 5</span> (index 4)</span></div>
+<div class="ex-row"><span class="ex-label">25 % 5</span><span class="ex-val">= 0 → <span class="ex-highlight">Bucket 1</span> again! (another collision)</span></div>
+<div class="ex-result">Bucket 1: [10, 30, 25] → (chaining: multiple items!)<br>Bucket 2: []<br>Bucket 3: []<br>Bucket 4: [18]<br>Bucket 5: [4]<br><br>Search for 4: 4%5=4 → Bucket 5 → found!</div>
+</div>`,
+    examTip:"Hash function is key % 5. bIndex is the INDEX (0-4), but Bucket Number is bIndex+1 (1-5). Collision = two keys go to same bucket — handled by chaining (lists).",
     code:`<span class="kw">class</span> <span class="fn">Hash</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self):
         self.buckets = [[], [], [], [], []]
@@ -1963,15 +2229,8 @@ keys = [<span class="nm">10</span>, <span class="nm">18</span>, <span class="nm"
 <span class="cm"># 30%5=0 → Bucket 1</span>
 <span class="cm"># 4%5=4  → Bucket 5</span>
 <span class="cm"># 25%5=0 → Bucket 1</span>`,
-    explanation:`<b>Hash Table with Chaining</b> — uses modulo to map keys to buckets.
-<ul>
-<li>Hash function: key % 5</li>
-<li>5 buckets (lists): index 0 to 4</li>
-<li>Chaining: multiple keys can go to same bucket (as a list)</li>
-<li>insert: bucket = key%5, append key to that bucket</li>
-<li>search: compute same bucket, check if key is in it</li>
-</ul>`,
-    steps:["10 % 5 = 0 → Bucket 1 (index 0)","18 % 5 = 3 → Bucket 4 (index 3)","30 % 5 = 0 → Bucket 1 (collision! same bucket as 10)","4 % 5 = 4 → Bucket 5 (index 4)","25 % 5 = 0 → Bucket 1 (another collision)","Bucket 1: [10, 30, 25]; Bucket 4: [18]; Bucket 5: [4]"],
+    explanation:`<b>Hash Table with chaining — key%5 determines bucket.</b>`,
+    steps:["5 buckets initialized as empty lists","insert(key): bIndex = key%5, append to that bucket","10%5=0→Bucket1, 18%5=3→Bucket4, 30%5=0→Bucket1 (collision!)","Bucket 1 now holds [10,30,25] — chaining handles collision","search(key): compute bIndex=key%5, check if key in that bucket","Display: print each bucket with its contents","Bucket No. = bIndex + 1 (1-based numbering)"],
     complexity:[{name:"insert",best:"O(1)",avg:"O(1)",worst:"O(n)"},{name:"search",best:"O(1)",avg:"O(1)",worst:"O(n)"}],
     animFn: "animHash"
   },
@@ -1979,6 +2238,31 @@ keys = [<span class="nm">10</span>, <span class="nm">18</span>, <span class="nm"
   {
     id:25, title:"Fibonacci Series (IDLE, alternate)", subtitle:"Iterative fibonacci using list in IDLE",
     tags:["fibonacci","list","IDLE"], cat:"Recursion/Fib", catColor:"#10b981",
+    realWorld:"Another way to write the iterative Fibonacci. Starts with [0,1] pre-filled instead of using if n>1 check. Slightly cleaner code.",
+    simple:`<p>Same as Program 4 but starts with f=[0, 1] already set:</p>
+<ul>
+<li>f = [0, 1] (seed the first two values)</li>
+<li>Loop from i=2 to n: f[i] = f[i-1] + f[i-2]</li>
+<li>No need to check if n>1 separately</li>
+</ul>
+<p>Also shows RECURSIVE version together (fib(n) function).</p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Method 1 — Iterative Series:</span></div>
+<div class="algo-step"><span class="algo-num">Step 1:</span><span>f = [0, 1]</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span><span class="algo-keyword">FOR</span> i = 2 to n: f.append(f[i-1] + f[i-2])</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Print "Fibonacci series:", f</span></div>
+<div class="algo-step"><span class="algo-num">Method 2 — Recursive Single Value:</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>def fib(n): if n&lt;=1: return n; return fib(n-1)+fib(n-2)</span></div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>Print "The Fibonacci value is:", fib(n)</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Iterative for n=6</div>
+<div class="ex-row"><span class="ex-label">Start</span><span class="ex-val">f = [0, 1]</span></div>
+<div class="ex-row"><span class="ex-label">i=2</span><span class="ex-val">f[1]+f[0]=1+0=1 → f=[0,1,1]</span></div>
+<div class="ex-row"><span class="ex-label">i=3</span><span class="ex-val">f[2]+f[1]=1+1=2 → f=[0,1,1,2]</span></div>
+<div class="ex-row"><span class="ex-label">i=4</span><span class="ex-val">2+1=3 → f=[0,1,1,2,3]</span></div>
+<div class="ex-row"><span class="ex-label">i=5</span><span class="ex-val">3+2=5 → f=[0,1,1,2,3,5]</span></div>
+<div class="ex-result">Fibonacci series: [0, 1, 1, 2, 3, 5]<br>fib(9) = 34</div>
+</div>`,
+    examTip:"Iterative: O(n) time, O(n) space. Recursive: O(2ⁿ) time, O(n) stack space. Iterative is MUCH faster for large n. Use iterative for series, recursive for single value.",
     code:`f = [<span class="nm">0</span>, <span class="nm">1</span>]
 <span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">2</span>, n+<span class="nm">1</span>):
     f.append(f[i-<span class="nm">1</span>] + f[i-<span class="nm">2</span>])
@@ -1993,13 +2277,8 @@ a.append(<span class="nm">1</span>)
 <span class="nb">print</span>(<span class="st">"The Fibonacci series is:"</span>, a)
 
 <span class="cm"># For n=5: [0, 1, 1, 2, 3, 5]</span>`,
-    explanation:`<b>Another Fibonacci implementation</b> — starts with [0,1] pre-seeded.
-<ul>
-<li>Initialize f=[0, 1] (first two values)</li>
-<li>Loop from i=2 to n, appending f[i-1]+f[i-2]</li>
-<li>Slightly cleaner than Program 4 (no if n>1 check needed)</li>
-</ul>`,
-    steps:["Start: f=[0,1]","i=2: f[1]+f[0]=1+0=1 → f=[0,1,1]","i=3: f[2]+f[1]=1+1=2 → f=[0,1,1,2]","i=4: 2+1=3 → f=[0,1,1,2,3]","i=5: 3+2=5 → f=[0,1,1,2,3,5]","Print complete series"],
+    explanation:`<b>Fibonacci starting with pre-seeded [0,1] list.</b>`,
+    steps:["Initialize f=[0,1] (first two values ready)","Loop i from 2 to n","Append f[i-1]+f[i-2] each iteration","No if-condition needed (both 0 and 1 already there)","Recursive fib: base case n<=1, else fib(n-1)+fib(n-2)","fib(9)=34 (common exam answer)"],
     complexity:[{name:"Time",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Space",best:"O(n)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animFibIterative2"
   },
@@ -2007,6 +2286,40 @@ a.append(<span class="nm">1</span>)
   {
     id:26, title:"Linked List — Search & Delete", subtitle:"Comprehensive linked list with all operations",
     tags:["linked list","search","delete"], cat:"Data Structures", catColor:"#7c3aed",
+    realWorld:"A more complete Linked List that can add to END (not beginning), find items, and traverse. Used in music playlists, browser history.",
+    simple:`<p>This Linked List adds nodes to the <b>END</b> (not beginning like Program 16).</p>
+<ul>
+<li><b>add(item)</b>: if empty → set as head. Else traverse to LAST node and set its next.</li>
+<li><b>find(item)</b>: traverse from head, return True if found, False if not</li>
+<li><b>is_empty()</b>: head is None → True</li>
+<li>Key traversal: <code>temp = temp.next</code> until temp.next is None</li>
+</ul>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">Step 1:</span><span>add(item):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">1a:</span><span><span class="algo-keyword">IF</span> is_empty(): self.head = Node(item)</span></div>
+<div class="algo-step"><span class="algo-num">1b:</span><span><span class="algo-keyword">ELSE</span>: traverse to last node (temp.next is None)</span></div>
+<div class="algo-step"><span class="algo-num">1c:</span><span>temp.next = Node(item) <span class="algo-comment">// add at end</span></span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span>find(item):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2a:</span><span>temp = self.head</span></div>
+<div class="algo-step"><span class="algo-num">2b:</span><span><span class="algo-keyword">WHILE</span> temp is not None:</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">2c:</span><span><span class="algo-keyword">IF</span> temp.item == item: <span class="algo-keyword">RETURN</span> True</span></div>
+<div class="algo-step"><span class="algo-num">2d:</span><span>temp = temp.next</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">2e:</span><span><span class="algo-keyword">RETURN</span> False <span class="algo-comment">// not found</span></span></div>
+</div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Add to END of linked list</div>
+<div class="ex-row"><span class="ex-label">add(10)</span><span class="ex-val">head → [10|None]</span></div>
+<div class="ex-row"><span class="ex-label">add(20)</span><span class="ex-val">traverse to 10, 10.next=Node(20) → [10→20→None]</span></div>
+<div class="ex-row"><span class="ex-label">add(30)</span><span class="ex-val">traverse to 20, 20.next=Node(30) → [10→20→30→None]</span></div>
+<div class="ex-row"><span class="ex-label">find(20)</span><span class="ex-val">10≠20 → 20==20 → <span class="ex-highlight">return True</span></span></div>
+<div class="ex-row"><span class="ex-label">find(99)</span><span class="ex-val">traverse all, not found → <span class="ex-highlight">return False</span></span></div>
+<div class="ex-result">List: 10 → 20 → 30 → None</div>
+</div>`,
+    examTip:"Difference from Prog 16: this adds to END (traverse to last, set next). Program 16 adds to BEGINNING (new node points to old head). Both are valid linked list operations.",
     code:`<span class="kw">class</span> <span class="fn">Node</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self, item):
         self.item = item
@@ -2032,14 +2345,8 @@ a.append(<span class="nm">1</span>)
                 <span class="kw">return</span> <span class="kw">True</span>
             temp = temp.next
         <span class="kw">return</span> <span class="kw">False</span>`,
-    explanation:`<b>Linked List — add to end, search, display.</b>
-<ul>
-<li>add(): if empty, set head. Else traverse to last node, set its next.</li>
-<li>find(): traverse list, return True if item found</li>
-<li>is_empty(): head is None</li>
-<li>Key: traverse using temp = temp.next until temp.next is None</li>
-</ul>`,
-    steps:["Create empty LinkedList (head=None)","add(10): head=Node(10)","add(20): traverse to end, 10.next=Node(20)","add(30): traverse, 20.next=Node(30)","List: 10→20→30→None","find(20): 10≠20, 20==20 → return True"],
+    explanation:`<b>Linked List — add to end, search by value.</b>`,
+    steps:["add(10): list empty → head=Node(10)","add(20): traverse to last (10), set 10.next=Node(20)","add(30): traverse to 20, set 20.next=Node(30)","List: 10→20→30→None","find(20): check 10≠20, check 20==20 → return True","find(99): traverse all nodes, none match → return False"],
     complexity:[{name:"add (end)",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"find",best:"O(1)",avg:"O(n)",worst:"O(n)"}],
     animFn: "animLinkedList2"
   },
@@ -2047,6 +2354,41 @@ a.append(<span class="nm">1</span>)
   {
     id:27, title:"Fibonacci (Combined — Series + Value)", subtitle:"Both iterative series and recursive single value",
     tags:["fibonacci","combined","both"], cat:"Recursion/Fib", catColor:"#10b981",
+    realWorld:"A complete Fibonacci reference combining both approaches. Great for exam revision — understand when to use which method.",
+    simple:`<p><b>Complete Fibonacci reference — two methods in one program:</b></p>
+<p>🔄 <b>Method 1: Iterative</b> — prints the full SERIES as a list</p>
+<ul><li>Use when you need ALL values up to n</li><li>O(n) time — fast!</li></ul>
+<p>🔁 <b>Method 2: Recursive</b> — finds ONE specific Fibonacci VALUE</p>
+<ul><li>Use when you need fib(n) for a specific n</li><li>O(2ⁿ) time — slow for large n</li></ul>
+<p><b>Know both for exam! Series question → iterative. Single value → recursive.</b></p>`,
+    algorithm:`<div class="algo-step"><span class="algo-num">ITERATIVE SERIES:</span></div>
+<div class="algo-step"><span class="algo-num">Step 1:</span><span>f=[]; f.append(0); if n>1: f.append(1)</span></div>
+<div class="algo-step"><span class="algo-num">Step 2:</span><span><span class="algo-keyword">FOR</span> i=2 to n-1: f.append(f[i-1]+f[i-2])</span></div>
+<div class="algo-step"><span class="algo-num">Step 3:</span><span>Print "Fibonacci series:", f</span></div>
+<div class="algo-step"><span class="algo-num" style="margin-top:10px">RECURSIVE SINGLE VALUE:</span></div>
+<div class="algo-step"><span class="algo-num">Step 4:</span><span>def fib(n):</span></div>
+<div class="algo-indent">
+<div class="algo-step"><span class="algo-num">4a:</span><span><span class="algo-keyword">IF</span> n &lt;= 1: <span class="algo-keyword">RETURN</span> n</span></div>
+<div class="algo-step"><span class="algo-num">4b:</span><span><span class="algo-keyword">RETURN</span> fib(n-1) + fib(n-2)</span></div>
+</div>
+<div class="algo-step"><span class="algo-num">Step 5:</span><span>Print "The Fibonacci value is:", fib(n)</span></div>`,
+    example:`<div class="example-block">
+<div class="ex-title">🧪 Quick Reference — Fibonacci Values</div>
+<table class="complexity-table">
+<tr><th>n</th><th>fib(n)</th><th>n</th><th>fib(n)</th></tr>
+<tr><td>0</td><td>0</td><td>6</td><td>8</td></tr>
+<tr><td>1</td><td>1</td><td>7</td><td>13</td></tr>
+<tr><td>2</td><td>1</td><td>8</td><td>21</td></tr>
+<tr><td>3</td><td>2</td><td>9</td><td>34</td></tr>
+<tr><td>4</td><td>3</td><td>10</td><td>55</td></tr>
+<tr><td>5</td><td>5</td><td>11</td><td>89</td></tr>
+</table>
+</div>
+<div class="example-block">
+<div class="ex-title">🧪 Iterative n=8 series</div>
+<div class="ex-result">[0, 1, 1, 2, 3, 5, 8, 13]<br>fib(9) = 34 ← common exam answer!</div>
+</div>`,
+    examTip:"fib(9)=34, fib(8)=21, fib(7)=13 are commonly asked. Iterative uses a list and loop. Recursive uses if n<=1: return n as base case. Both are correct answers in exam.",
     code:`<span class="cm"># Method 1: Iterative — full series</span>
 n = int(input(<span class="st">"Enter number of terms: "</span>))
 f = []
@@ -2068,14 +2410,8 @@ n = int(input(<span class="st">"Enter the term: "</span>))
 
 <span class="cm"># n=8 series: [0,1,1,2,3,5,8,13]</span>
 <span class="cm"># fib(9) = 34</span>`,
-    explanation:`<b>Complete Fibonacci reference — both methods together.</b>
-<ul>
-<li><b>Iterative series</b>: fills a list, O(n) time, best for printing all terms</li>
-<li><b>Recursive single value</b>: elegant but O(2ⁿ), good for single values</li>
-<li>fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5...</li>
-</ul>
-<b>Exam tip:</b> Know both — iterative is faster, recursive is simpler to write.`,
-    steps:["n=8 iterative: build list step by step","[0]→[0,1]→[0,1,1]→...→[0,1,1,2,3,5,8,13]","Recursive fib(9): calls fib(8)+fib(7)","fib(8) calls fib(7)+fib(6)...","Base case: fib(0)=0, fib(1)=1","Results sum up: fib(9)=34"],
+    explanation:`<b>Both Fibonacci methods — complete reference.</b>`,
+    steps:["Iterative: f=[], append 0, if n>1 append 1","Loop i=2 to n-1: append f[i-1]+f[i-2]","n=8 gives [0,1,1,2,3,5,8,13]","Recursive: fib(n) calls itself until base case","Base: n<=1 return n (fib(0)=0, fib(1)=1)","fib(9)=34 — memorize common exam values!"],
     complexity:[{name:"Iterative",best:"O(n)",avg:"O(n)",worst:"O(n)"},{name:"Recursive",best:"O(2ⁿ)",avg:"O(2ⁿ)",worst:"O(2ⁿ)"}],
     animFn: "animFibCombined"
   }
@@ -2964,7 +3300,7 @@ window.animMergeSort = function(area){
 };
 
 window.animQuickSort = function(area){
-  let arr=[40,70,90,30,10,50,20,80],original=[...arr];
+  let arr=[490000,700,979900,38000000,10,100,200,400],original=[...arr];
   area.innerHTML=`
     <h3>// Quick Sort (pivot = last element)</h3>
     <div class="anim-controls">
